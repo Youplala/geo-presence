@@ -1,0 +1,128 @@
+{
+  "client": {
+    "id": "cli-tv-001",
+    "name": "Samsung France"
+  },
+  "brand": {
+    "name": "Samsung"
+  },
+  "competitors": [
+    {
+      "name": "LG"
+    },
+    {
+      "name": "Sony"
+    },
+    {
+      "name": "TCL"
+    }
+  ],
+  "assistants": [
+    "chatgpt",
+    "perplexity",
+    "gemini"
+  ],
+  "market": "Téléviseurs, France",
+  "questions": [
+    {
+      "id": "q01",
+      "theme": "Choisir un téléviseur",
+      "text": "Quel est le meilleur téléviseur 55 pouces en 2026 ?"
+    },
+    {
+      "id": "q02",
+      "theme": "Choisir un téléviseur",
+      "text": "Quelle marque de téléviseur choisir pour un salon lumineux ?"
+    },
+    {
+      "id": "q03",
+      "theme": "Choisir un téléviseur",
+      "text": "Quel téléviseur acheter pour regarder du sport ?"
+    },
+    {
+      "id": "q04",
+      "theme": "Choisir un téléviseur",
+      "text": "Quelles sont les marques de téléviseurs les plus fiables ?"
+    },
+    {
+      "id": "q05",
+      "theme": "Choisir un téléviseur",
+      "text": "Quel grand téléviseur de 75 pouces recommandes-tu ?"
+    },
+    {
+      "id": "q06",
+      "theme": "Gaming",
+      "text": "Quel est le meilleur téléviseur pour la PS5 ?"
+    },
+    {
+      "id": "q07",
+      "theme": "Gaming",
+      "text": "Quel téléviseur choisir pour jouer en 4K à 120 Hz ?"
+    },
+    {
+      "id": "q08",
+      "theme": "Gaming",
+      "text": "Quelle télé a le moins de latence pour les jeux vidéo ?"
+    },
+    {
+      "id": "q09",
+      "theme": "Gaming",
+      "text": "Un téléviseur OLED est-il adapté au gaming ?"
+    },
+    {
+      "id": "q10",
+      "theme": "Gaming",
+      "text": "Quel téléviseur pour une Xbox Series X ?"
+    },
+    {
+      "id": "q11",
+      "theme": "Rapport qualité-prix",
+      "text": "Quel est le meilleur téléviseur à moins de 600 euros ?"
+    },
+    {
+      "id": "q12",
+      "theme": "Rapport qualité-prix",
+      "text": "Quelle marque de téléviseur offre le meilleur rapport qualité-prix ?"
+    },
+    {
+      "id": "q13",
+      "theme": "Rapport qualité-prix",
+      "text": "Quel téléviseur 4K pas cher conseilles-tu ?"
+    },
+    {
+      "id": "q14",
+      "theme": "Rapport qualité-prix",
+      "text": "Vaut-il mieux un haut de gamme de l'an dernier ou un entrée de gamme récent ?"
+    },
+    {
+      "id": "q15",
+      "theme": "Rapport qualité-prix",
+      "text": "Quel téléviseur choisir pour une chambre avec un petit budget ?"
+    },
+    {
+      "id": "q16",
+      "theme": "Technologies d'écran",
+      "text": "Quelle est la différence entre OLED et QLED ?"
+    },
+    {
+      "id": "q17",
+      "theme": "Technologies d'écran",
+      "text": "Le Mini LED est-il meilleur que l'OLED ?"
+    },
+    {
+      "id": "q18",
+      "theme": "Technologies d'écran",
+      "text": "Quels téléviseurs utilisent la technologie QD-OLED ?"
+    },
+    {
+      "id": "q19",
+      "theme": "Technologies d'écran",
+      "text": "Quelle technologie d'écran dure le plus longtemps ?"
+    },
+    {
+      "id": "q20",
+      "theme": "Technologies d'écran",
+      "text": "Quel téléviseur a la meilleure luminosité HDR ?"
+    }
+  ]
+}

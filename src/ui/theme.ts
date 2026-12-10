@@ -1,8 +1,8 @@
-import type { Metric } from '../domain/analyze'
+import type { GapCause, Metric } from '../domain/analyze'
 
 /**
  * Single source of presentation rules, shared by every view so the app stays consistent:
- * one color per brand, one order, one number format, one style for incomplete weeks.
+ * one color per brand, one order, one number format, one way to flag questions without a valid response.
  */
 
 /** Categorical palette (validated for color-vision deficiency, light surface), in fixed order. */
@@ -13,15 +13,14 @@ const OVERFLOW_COLOR = '#9c9c9c'
 export const brandColor = (brands: string[], brand: string) =>
   SERIES_COLORS[brands.indexOf(brand)] ?? OVERFLOW_COLOR
 
-/** SVG pattern id used to hatch the bars of an incomplete week (see HatchDefs). */
-export const hatchId = (brands: string[], brand: string) => `hatch-${brands.indexOf(brand)}`
-
 export const COLORS = {
   surface: '#ffffff',
   text: '#191919',
   textSecondary: '#666666',
   grid: '#e5e5e5',
   warning: '#fbb315',
+  /** darker amber, readable as text on a white surface */
+  warningText: '#8a5a00',
 }
 
 export const METRIC_LABELS: Record<Metric, string> = {
@@ -53,8 +52,24 @@ export const formatRate = (rate: number | null) =>
 /** "14/20": valid responses over expected responses. */
 export const formatCoverage = (valid: number, expected: number) => `${valid}/${expected}`
 
-export const isIncomplete = (valid: number, expected: number) => valid < expected
+/** Some tracked questions have no valid response in this cell (missing, failed or empty). */
+export const hasGaps = (valid: number, expected: number) => valid < expected
 
 /** Rates are always plotted on a fixed 0–100 % axis so that charts stay comparable. */
 export const RATE_DOMAIN: [number, number] = [0, 100]
 export const toPercent = (rate: number | null) => (rate === null ? null : Math.round(rate * 100))
+
+/** Y-axis ticks shared by every rate chart. */
+export const RATE_TICKS = [0, 25, 50, 75, 100]
+
+/** Single-hue sequential blue ramp for the matrix, light to dark: 5 classes of 20 points. */
+export const RATE_RAMP = ['#cce3fd', '#84b9f3', '#338ced', '#1b64be', '#0e3d7e']
+export const rampStep = (rate: number) =>
+  Math.min(RATE_RAMP.length - 1, Math.floor(rate * RATE_RAMP.length))
+
+/** Why a question has no valid response, in the words of the glossary. */
+export const GAP_CAUSE_LABELS: Record<GapCause, string> = {
+  missing: 'absente du fichier',
+  failed: 'collecte en échec',
+  empty: 'réponse vide',
+}

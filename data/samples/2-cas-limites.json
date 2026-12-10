@@ -1,0 +1,95 @@
+[
+  {
+    "id": "ex-01",
+    "collected_at": "2026-11-30T09:00:00+01:00",
+    "assistant": "chatgpt",
+    "question_id": "q01",
+    "answer": "Samsung et LG proposent de bons téléviseurs 55 pouces.",
+    "sources": [
+      {
+        "title": "Site officiel",
+        "url": "https://www.samsung.com/fr/tvs/"
+      }
+    ]
+  },
+  {
+    "id": "ex-02",
+    "collected_at": "2026-11-30T09:00:00+01:00",
+    "assistant": "chatgpt",
+    "question_id": "q01",
+    "answer": "Samsung et LG proposent de bons téléviseurs 55 pouces.",
+    "sources": [
+      {
+        "title": "Site officiel",
+        "url": "https://www.samsung.com/fr/tvs/"
+      }
+    ]
+  },
+  {
+    "id": "ex-03",
+    "collected_at": "2026-11-30T09:00:00+01:00",
+    "assistant": "perplexity",
+    "question_id": "q01",
+    "answer": null,
+    "sources": [],
+    "error": "timeout"
+  },
+  {
+    "id": "ex-04",
+    "collected_at": "2026-11-30T10:00:00+01:00",
+    "assistant": "perplexity",
+    "question_id": "q01",
+    "answer": "Les Bravia sont souvent cités pour la fidélité de leurs couleurs.",
+    "sources": [
+      {
+        "title": "RTINGS — Best TVs",
+        "url": "https://www.rtings.com/tv/reviews/best/tv"
+      }
+    ]
+  },
+  {
+    "id": "ex-05",
+    "collected_at": "2026-11-30T09:30:00+01:00",
+    "assistant": "gemini",
+    "question_id": "q01",
+    "answer": "",
+    "sources": []
+  },
+  {
+    "id": "ex-06",
+    "collected_at": "2026-11-30T09:00:00+01:00",
+    "assistant": "claude",
+    "question_id": "q01",
+    "answer": "Samsung.",
+    "sources": []
+  },
+  {
+    "id": "ex-07",
+    "collected_at": "2026-11-30T09:00:00+01:00",
+    "assistant": "chatgpt",
+    "question_id": "q99",
+    "answer": "Samsung.",
+    "sources": []
+  },
+  {
+    "id": "ex-08",
+    "collected_at": "pas une date",
+    "assistant": "chatgpt",
+    "question_id": "q03",
+    "answer": "Samsung.",
+    "sources": []
+  },
+  {
+    "id": "ex-09",
+    "collected_at": "2026-12-06T23:30:00Z",
+    "assistant": "chatgpt",
+    "question_id": "q02",
+    "answer": "Un algorithme d'upscaling améliore l'image ; TCL reste abordable.",
+    "sources": [
+      {
+        "title": "Site officiel TCL",
+        "url": "https://www.tcl.com/fr/fr/tvs"
+      }
+    ]
+  }
+]

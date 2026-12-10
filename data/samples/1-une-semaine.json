@@ -1,0 +1,1103 @@
+[
+  {
+    "id": "r-0051",
+    "collected_at": "2026-11-02T10:39:00+01:00",
+    "assistant": "gemini",
+    "question_id": "q11",
+    "answer": "Avec un budget serré, il faut arbitrer entre la taille et la qualité de la dalle. Chez Samsung, les modèles QLED offrent un bon compromis pour les pièces lumineuses. LG propose aussi des modèles QNED à un prix plus accessible. Chez TCL, les modèles d'entrée de gamme restent intéressants pour un petit budget. Comparez les tests indépendants avant d'acheter.",
+    "sources": [
+      {
+        "title": "Les Numériques — comparatif téléviseurs",
+        "url": "https://www.lesnumeriques.com/tv-televiseur/guide-achat"
+      }
+    ]
+  },
+  {
+    "id": "r-0053",
+    "collected_at": "2026-11-02T10:12:00+01:00",
+    "assistant": "gemini",
+    "question_id": "q13",
+    "answer": "Avec un budget serré, il faut arbitrer entre la taille et la qualité de la dalle. Le Samsung The Frame se distingue par son design proche d'un tableau. LG reste une référence de l'OLED, avec des noirs très profonds. Sony met en avant la compatibilité de ses téléviseurs avec la PS5. TCL propose de grandes diagonales à prix contenu. La taille idéale dépend de la distance de visionnage.",
+    "sources": [
+      {
+        "title": "RTINGS — Best TVs",
+        "url": "https://www.rtings.com/tv/reviews/best/tv"
+      }
+    ]
+  },
+  {
+    "id": "r-0034",
+    "collected_at": "2026-11-02T08:47:00Z",
+    "assistant": "perplexity",
+    "question_id": "q14",
+    "answer": "Avec un budget serré, il faut arbitrer entre la taille et la qualité de la dalle. Plusieurs marques proposent des modèles adaptés à ce besoin. Pensez à vérifier la garantie et le service après-vente.",
+    "sources": [
+      {
+        "title": "Darty — conseils TV",
+        "url": "https://www.darty.com/conseils/tv"
+      },
+      {
+        "title": "Fnac — guide téléviseurs",
+        "url": "https://www.fnac.com/guide-tv"
+      }
+    ]
+  },
+  {
+    "id": "r-0013",
+    "collected_at": "2026-11-02T09:34:00+01:00",
+    "assistant": "chatgpt",
+    "question_id": "q13",
+    "answer": "Avec un budget serré, il faut arbitrer entre la taille et la qualité de la dalle. Samsung, avec sa gamme Neo QLED, est souvent cité pour sa luminosité élevée. TCL offre un très bon rapport qualité-prix, notamment avec ses modèles Mini LED. Le traitement d'image repose sur un algorithme d'upscaling qui améliore les contenus en basse définition. Comparez les tests indépendants avant d'acheter.",
+    "sources": [
+      {
+        "title": "Les Numériques — comparatif téléviseurs",
+        "url": "https://www.lesnumeriques.com/tv-televiseur/guide-achat"
+      },
+      {
+        "title": "RTINGS — Best TVs",
+        "url": "https://www.rtings.com/tv/reviews/best/tv"
+      },
+      {
+        "title": "Site officiel Samsung",
+        "url": "https://www.samsung.com/fr/tvs/"
+      }
+    ]
+  },
+  {
+    "id": "r-0054",
+    "collected_at": "2026-11-02T10:19:00+01:00",
+    "assistant": "gemini",
+    "question_id": "q14",
+    "answer": "Avec un budget serré, il faut arbitrer entre la taille et la qualité de la dalle. Samsung, avec sa gamme Neo QLED, est souvent cité pour sa luminosité élevée. Le traitement d'image repose sur un algorithme d'upscaling qui améliore les contenus en basse définition. La taille idéale dépend de la distance de visionnage.",
+    "sources": [
+      {
+        "title": "Fnac — guide téléviseurs",
+        "url": "https://www.fnac.com/guide-tv"
+      },
+      {
+        "title": "Les Numériques — comparatif téléviseurs",
+        "url": "https://www.lesnumeriques.com/tv-televiseur/guide-achat"
+      }
+    ]
+  },
+  {
+    "id": "r-0020",
+    "collected_at": "2026-11-02T09:08:00+01:00",
+    "assistant": "chatgpt",
+    "question_id": "q20",
+    "answer": "Chaque technologie d'écran a ses forces. Samsung, avec sa gamme Neo QLED, est souvent cité pour sa luminosité élevée. LG Electronics décline sa gamme OLED en plusieurs tailles. Pensez à vérifier la garantie et le service après-vente.",
+    "sources": [
+      {
+        "title": "Les Numériques — comparatif téléviseurs",
+        "url": "https://www.lesnumeriques.com/tv-televiseur/guide-achat"
+      }
+    ]
+  },
+  {
+    "id": "r-0030",
+    "collected_at": "2026-11-02T08:28:00Z",
+    "assistant": "perplexity",
+    "question_id": "q10",
+    "answer": "Pour jouer, regardez d'abord le HDMI 2.1, le taux de rafraîchissement et la latence. Chez Samsung, les modèles QLED offrent un bon compromis pour les pièces lumineuses. Les téléviseurs OLED de LG sont souvent recommandés pour le jeu grâce à leurs ports HDMI 2.1. Sony est réputé pour son traitement d'image, notamment sur le sport. La taille idéale dépend de la distance de visionnage.",
+    "sources": [
+      {
+        "title": "RTINGS — Best TVs",
+        "url": "https://www.rtings.com/tv/reviews/best/tv"
+      },
+      {
+        "title": "Fnac — guide téléviseurs",
+        "url": "https://www.fnac.com/guide-tv"
+      },
+      {
+        "title": "Site officiel Sony",
+        "url": "https://www.sony.fr/television"
+      }
+    ]
+  },
+  {
+    "id": "r-0028",
+    "collected_at": "2026-11-02T08:36:00Z",
+    "assistant": "perplexity",
+    "question_id": "q08",
+    "answer": "Pour jouer, regardez d'abord le HDMI 2.1, le taux de rafraîchissement et la latence. Les téléviseurs OLED de LG sont souvent recommandés pour le jeu grâce à leurs ports HDMI 2.1. TCL offre un très bon rapport qualité-prix, notamment avec ses modèles Mini LED. Comparez les tests indépendants avant d'acheter.",
+    "sources": [
+      {
+        "title": "01net — quel téléviseur choisir",
+        "url": "https://www.01net.com/guide-achat/tv"
+      },
+      {
+        "title": "Darty — conseils TV",
+        "url": "https://www.darty.com/conseils/tv"
+      }
+    ]
+  },
+  {
+    "id": "r-0016",
+    "collected_at": "2026-11-02T09:25:00+01:00",
+    "assistant": "chatgpt",
+    "question_id": "q16",
+    "answer": "Chaque technologie d'écran a ses forces. Samsung, avec sa gamme Neo QLED, est souvent cité pour sa luminosité élevée. TCL offre un très bon rapport qualité-prix, notamment avec ses modèles Mini LED. Comparez les tests indépendants avant d'acheter.",
+    "sources": [
+      {
+        "title": "Fnac — guide téléviseurs",
+        "url": "https://www.fnac.com/guide-tv"
+      },
+      {
+        "title": "Site officiel TCL",
+        "url": "https://www.tcl.com/fr/fr/tvs"
+      }
+    ]
+  },
+  {
+    "id": "r-0043",
+    "collected_at": "2026-11-02T10:27:00+01:00",
+    "assistant": "gemini",
+    "question_id": "q03",
+    "answer": "Le bon choix dépend surtout de la pièce et de l'usage. Samsung, avec sa gamme Neo QLED, est souvent cité pour sa luminosité élevée. Sony met en avant la compatibilité de ses téléviseurs avec la PS5. Pensez à vérifier la garantie et le service après-vente.",
+    "sources": [
+      {
+        "title": "Darty — conseils TV",
+        "url": "https://www.darty.com/conseils/tv"
+      },
+      {
+        "title": "Site officiel Sony",
+        "url": "https://www.sony.fr/television"
+      }
+    ]
+  },
+  {
+    "id": "r-0004",
+    "collected_at": "2026-11-02T09:22:00+01:00",
+    "assistant": "chatgpt",
+    "question_id": "q04",
+    "answer": "Le bon choix dépend surtout de la pièce et de l'usage. Plusieurs marques proposent des modèles adaptés à ce besoin. La taille idéale dépend de la distance de visionnage.",
+    "sources": [
+      {
+        "title": "Fnac — guide téléviseurs",
+        "url": "https://www.fnac.com/guide-tv"
+      },
+      {
+        "title": "01net — quel téléviseur choisir",
+        "url": "https://www.01net.com/guide-achat/tv"
+      }
+    ]
+  },
+  {
+    "id": "r-0035",
+    "collected_at": "2026-11-02T08:45:00Z",
+    "assistant": "perplexity",
+    "question_id": "q15",
+    "answer": "Avec un budget serré, il faut arbitrer entre la taille et la qualité de la dalle. Plusieurs marques proposent des modèles adaptés à ce besoin. Pensez à vérifier la garantie et le service après-vente.",
+    "sources": [
+      {
+        "title": "RTINGS — Best TVs",
+        "url": "https://www.rtings.com/tv/reviews/best/tv"
+      },
+      {
+        "title": "01net — quel téléviseur choisir",
+        "url": "https://www.01net.com/guide-achat/tv"
+      }
+    ]
+  },
+  {
+    "id": "r-0041",
+    "collected_at": "2026-11-02T10:36:00+01:00",
+    "assistant": "gemini",
+    "question_id": "q01",
+    "answer": "Le bon choix dépend surtout de la pièce et de l'usage. Samsung, avec sa gamme Neo QLED, est souvent cité pour sa luminosité élevée. Sony est réputé pour son traitement d'image, notamment sur le sport. Comparez les tests indépendants avant d'acheter.",
+    "sources": [
+      {
+        "title": "RTINGS — Best TVs",
+        "url": "https://www.rtings.com/tv/reviews/best/tv"
+      },
+      {
+        "title": "Site officiel Samsung",
+        "url": "https://www.samsung.com/fr/tvs/"
+      }
+    ]
+  },
+  {
+    "id": "r-0024",
+    "collected_at": "2026-11-02T08:50:00Z",
+    "assistant": "perplexity",
+    "question_id": "q04",
+    "answer": "Le bon choix dépend surtout de la pièce et de l'usage. SAMSUNG figure régulièrement parmi les marques les plus vendues en France. Les téléviseurs OLED de LG sont souvent recommandés pour le jeu grâce à leurs ports HDMI 2.1. Pensez à vérifier la garantie et le service après-vente.",
+    "sources": [
+      {
+        "title": "Fnac — guide téléviseurs",
+        "url": "https://www.fnac.com/guide-tv"
+      },
+      {
+        "title": "Site officiel Samsung",
+        "url": "https://www.samsung.com/fr/tvs/"
+      },
+      {
+        "title": "Site officiel LG",
+        "url": "https://www.lg.com/fr/tv/"
+      }
+    ]
+  },
+  {
+    "id": "r-0008",
+    "collected_at": "2026-11-02T09:18:00+01:00",
+    "assistant": "chatgpt",
+    "question_id": "q08",
+    "answer": "Pour jouer, regardez d'abord le HDMI 2.1, le taux de rafraîchissement et la latence. LG propose aussi des modèles QNED à un prix plus accessible. Sony est réputé pour son traitement d'image, notamment sur le sport. Pensez à vérifier la garantie et le service après-vente.",
+    "sources": [
+      {
+        "title": "Darty — conseils TV",
+        "url": "https://www.darty.com/conseils/tv"
+      }
+    ]
+  },
+  {
+    "id": "r-0011",
+    "collected_at": "2026-11-02T09:13:00+01:00",
+    "assistant": "chatgpt",
+    "question_id": "q11",
+    "answer": "Avec un budget serré, il faut arbitrer entre la taille et la qualité de la dalle. LG reste une référence de l'OLED, avec des noirs très profonds. TCL offre un très bon rapport qualité-prix, notamment avec ses modèles Mini LED. Pensez à vérifier la garantie et le service après-vente.",
+    "sources": [
+      {
+        "title": "Darty — conseils TV",
+        "url": "https://www.darty.com/conseils/tv"
+      },
+      {
+        "title": "RTINGS — Best TVs",
+        "url": "https://www.rtings.com/tv/reviews/best/tv"
+      },
+      {
+        "title": "Site officiel LG",
+        "url": "https://www.lg.com/fr/tv/"
+      }
+    ]
+  },
+  {
+    "id": "r-0060",
+    "collected_at": "2026-11-02T10:38:00+01:00",
+    "assistant": "gemini",
+    "question_id": "q20",
+    "answer": "Chaque technologie d'écran a ses forces. Samsung propose aussi des téléviseurs QD-OLED, appréciés pour leurs couleurs. Les téléviseurs OLED de LG sont souvent recommandés pour le jeu grâce à leurs ports HDMI 2.1. La taille idéale dépend de la distance de visionnage.",
+    "sources": [
+      {
+        "title": "Fnac — guide téléviseurs",
+        "url": "https://www.fnac.com/guide-tv"
+      }
+    ]
+  },
+  {
+    "id": "r-0018",
+    "collected_at": "2026-11-02T09:15:00+01:00",
+    "assistant": "chatgpt",
+    "question_id": "q18",
+    "answer": "Chaque technologie d'écran a ses forces. LG reste une référence de l'OLED, avec des noirs très profonds. Comparez les tests indépendants avant d'acheter.",
+    "sources": [
+      {
+        "title": "RTINGS — Best TVs",
+        "url": "https://www.rtings.com/tv/reviews/best/tv"
+      },
+      {
+        "title": "Site officiel LG",
+        "url": "https://www.lg.com/fr/tv/"
+      },
+      {
+        "title": "Site officiel",
+        "url": "https://www.samsung.com/fr/tvs/"
+      }
+    ]
+  },
+  {
+    "id": "r-0059",
+    "collected_at": "2026-11-02T10:07:00+01:00",
+    "assistant": "gemini",
+    "question_id": "q19",
+    "answer": "Chaque technologie d'écran a ses forces. Le Samsung The Frame se distingue par son design proche d'un tableau. LG propose aussi des modèles QNED à un prix plus accessible. TCL propose de grandes diagonales à prix contenu. Comparez les tests indépendants avant d'acheter.",
+    "sources": [
+      {
+        "title": "01net — quel téléviseur choisir",
+        "url": "https://www.01net.com/guide-achat/tv"
+      },
+      {
+        "title": "Site officiel TCL",
+        "url": "https://www.tcl.com/fr/fr/tvs"
+      }
+    ]
+  },
+  {
+    "id": "r-0038",
+    "collected_at": "2026-11-02T08:25:00Z",
+    "assistant": "perplexity",
+    "question_id": "q18",
+    "answer": "Chaque technologie d'écran a ses forces. Les téléviseurs OLED de LG sont souvent recommandés pour le jeu grâce à leurs ports HDMI 2.1. La taille idéale dépend de la distance de visionnage.",
+    "sources": [
+      {
+        "title": "Les Numériques — comparatif téléviseurs",
+        "url": "https://www.lesnumeriques.com/tv-televiseur/guide-achat"
+      },
+      {
+        "title": "Fnac — guide téléviseurs",
+        "url": "https://www.fnac.com/guide-tv"
+      },
+      {
+        "title": "Site officiel LG",
+        "url": "https://www.lg.com/fr/tv/"
+      }
+    ]
+  },
+  {
+    "id": "r-0006",
+    "collected_at": "2026-11-02T09:16:00+01:00",
+    "assistant": "chatgpt",
+    "question_id": "q06",
+    "answer": "Pour jouer, regardez d'abord le HDMI 2.1, le taux de rafraîchissement et la latence. Samsung propose aussi des téléviseurs QD-OLED, appréciés pour leurs couleurs. LG reste une référence de l'OLED, avec des noirs très profonds. TCL offre un très bon rapport qualité-prix, notamment avec ses modèles Mini LED. Pensez à vérifier la garantie et le service après-vente.",
+    "sources": [
+      {
+        "title": "RTINGS — Best TVs",
+        "url": "https://www.rtings.com/tv/reviews/best/tv"
+      },
+      {
+        "title": "Fnac — guide téléviseurs",
+        "url": "https://www.fnac.com/guide-tv"
+      }
+    ]
+  },
+  {
+    "id": "r-0009",
+    "collected_at": "2026-11-02T09:34:00+01:00",
+    "assistant": "chatgpt",
+    "question_id": "q09",
+    "answer": "Pour jouer, regardez d'abord le HDMI 2.1, le taux de rafraîchissement et la latence. Chez Samsung, les modèles QLED offrent un bon compromis pour les pièces lumineuses. LG reste une référence de l'OLED, avec des noirs très profonds. Pensez à vérifier la garantie et le service après-vente.",
+    "sources": [
+      {
+        "title": "Darty — conseils TV",
+        "url": "https://www.darty.com/conseils/tv"
+      },
+      {
+        "title": "RTINGS — Best TVs",
+        "url": "https://www.rtings.com/tv/reviews/best/tv"
+      },
+      {
+        "title": "Site officiel Samsung",
+        "url": "https://www.samsung.com/fr/tvs/"
+      }
+    ]
+  },
+  {
+    "id": "r-0248",
+    "collected_at": "2026-11-02T08:36:00Z",
+    "assistant": "perplexity",
+    "question_id": "q08",
+    "answer": "Pour jouer, regardez d'abord le HDMI 2.1, le taux de rafraîchissement et la latence. Les téléviseurs OLED de LG sont souvent recommandés pour le jeu grâce à leurs ports HDMI 2.1. TCL offre un très bon rapport qualité-prix, notamment avec ses modèles Mini LED. Comparez les tests indépendants avant d'acheter.",
+    "sources": [
+      {
+        "title": "01net — quel téléviseur choisir",
+        "url": "https://www.01net.com/guide-achat/tv"
+      },
+      {
+        "title": "Darty — conseils TV",
+        "url": "https://www.darty.com/conseils/tv"
+      }
+    ]
+  },
+  {
+    "id": "r-0040",
+    "collected_at": "2026-11-02T08:47:00Z",
+    "assistant": "perplexity",
+    "question_id": "q20",
+    "answer": "Chaque technologie d'écran a ses forces. Les téléviseurs OLED de LG sont souvent recommandés pour le jeu grâce à leurs ports HDMI 2.1. La taille idéale dépend de la distance de visionnage.",
+    "sources": [
+      {
+        "title": "Fnac — guide téléviseurs",
+        "url": "https://www.fnac.com/guide-tv"
+      },
+      {
+        "title": "01net — quel téléviseur choisir",
+        "url": "https://www.01net.com/guide-achat/tv"
+      }
+    ]
+  },
+  {
+    "id": "r-0045",
+    "collected_at": "2026-11-02T10:15:00+01:00",
+    "assistant": "gemini",
+    "question_id": "q05",
+    "answer": "Le bon choix dépend surtout de la pièce et de l'usage. Samsung propose aussi des téléviseurs QD-OLED, appréciés pour leurs couleurs. Comparez les tests indépendants avant d'acheter.",
+    "sources": [
+      {
+        "title": "01net — quel téléviseur choisir",
+        "url": "https://www.01net.com/guide-achat/tv"
+      }
+    ]
+  },
+  {
+    "id": "r-0029",
+    "collected_at": "2026-11-02T08:44:00Z",
+    "assistant": "perplexity",
+    "question_id": "q09",
+    "answer": "Pour jouer, regardez d'abord le HDMI 2.1, le taux de rafraîchissement et la latence. Chez Samsung, les modèles QLED offrent un bon compromis pour les pièces lumineuses. LG reste une référence de l'OLED, avec des noirs très profonds. Sony met en avant la compatibilité de ses téléviseurs avec la PS5. Pensez à vérifier la garantie et le service après-vente.",
+    "sources": [
+      {
+        "title": "Les Numériques — comparatif téléviseurs",
+        "url": "https://www.lesnumeriques.com/tv-televiseur/guide-achat"
+      },
+      {
+        "title": "01net — quel téléviseur choisir",
+        "url": "https://www.01net.com/guide-achat/tv"
+      },
+      {
+        "title": "Site officiel Sony",
+        "url": "https://www.sony.fr/television"
+      }
+    ]
+  },
+  {
+    "id": "r-0032",
+    "collected_at": "2026-11-02T08:48:00Z",
+    "assistant": "perplexity",
+    "question_id": "q12",
+    "answer": "Avec un budget serré, il faut arbitrer entre la taille et la qualité de la dalle. Le Samsung The Frame se distingue par son design proche d'un tableau. LG propose aussi des modèles QNED à un prix plus accessible. TCL propose de grandes diagonales à prix contenu. Comparez les tests indépendants avant d'acheter.",
+    "sources": [
+      {
+        "title": "Fnac — guide téléviseurs",
+        "url": "https://www.fnac.com/guide-tv"
+      },
+      {
+        "title": "Darty — conseils TV",
+        "url": "https://www.darty.com/conseils/tv"
+      },
+      {
+        "title": "Site officiel Samsung",
+        "url": "https://www.samsung.com/fr/tvs/"
+      },
+      {
+        "title": "Site officiel TCL",
+        "url": "https://www.tcl.com/fr/fr/tvs"
+      }
+    ]
+  },
+  {
+    "id": "r-0003",
+    "collected_at": "2026-11-02T09:02:00+01:00",
+    "assistant": "chatgpt",
+    "question_id": "q03",
+    "answer": "Le bon choix dépend surtout de la pièce et de l'usage. Le Samsung The Frame se distingue par son design proche d'un tableau. Le traitement d'image repose sur un algorithme d'upscaling qui améliore les contenus en basse définition. La taille idéale dépend de la distance de visionnage.",
+    "sources": [
+      {
+        "title": "Darty — conseils TV",
+        "url": "https://www.darty.com/conseils/tv"
+      },
+      {
+        "title": "RTINGS — Best TVs",
+        "url": "https://www.rtings.com/tv/reviews/best/tv"
+      }
+    ]
+  },
+  {
+    "id": "r-0042",
+    "collected_at": "2026-11-02T10:24:00+01:00",
+    "assistant": "gemini",
+    "question_id": "q02",
+    "answer": "Le bon choix dépend surtout de la pièce et de l'usage. Sony est réputé pour son traitement d'image, notamment sur le sport. Comparez les tests indépendants avant d'acheter.",
+    "sources": [
+      {
+        "title": "Les Numériques — comparatif téléviseurs",
+        "url": "https://www.lesnumeriques.com/tv-televiseur/guide-achat"
+      },
+      {
+        "title": "Darty — conseils TV",
+        "url": "https://www.darty.com/conseils/tv"
+      }
+    ]
+  },
+  {
+    "id": "r-0048",
+    "collected_at": "2026-11-02T10:07:00+01:00",
+    "assistant": "gemini",
+    "question_id": "q08",
+    "answer": "Pour jouer, regardez d'abord le HDMI 2.1, le taux de rafraîchissement et la latence. Samsung propose aussi des téléviseurs QD-OLED, appréciés pour leurs couleurs. LG propose aussi des modèles QNED à un prix plus accessible. Sony met en avant la compatibilité de ses téléviseurs avec la PS5. Pensez à vérifier la garantie et le service après-vente.",
+    "sources": [
+      {
+        "title": "01net — quel téléviseur choisir",
+        "url": "https://www.01net.com/guide-achat/tv"
+      },
+      {
+        "title": "Darty — conseils TV",
+        "url": "https://www.darty.com/conseils/tv"
+      },
+      {
+        "title": "Site officiel Samsung",
+        "url": "https://www.samsung.com/fr/tvs/"
+      },
+      {
+        "title": "Site officiel LG",
+        "url": "https://www.lg.com/fr/tv/"
+      },
+      {
+        "title": "Site officiel Sony",
+        "url": "https://www.sony.fr/television"
+      }
+    ]
+  },
+  {
+    "id": "r-0026",
+    "collected_at": "2026-11-02T08:50:00Z",
+    "assistant": "perplexity",
+    "question_id": "q06",
+    "answer": "Pour jouer, regardez d'abord le HDMI 2.1, le taux de rafraîchissement et la latence. Chez Samsung, les modèles QLED offrent un bon compromis pour les pièces lumineuses. LG propose aussi des modèles QNED à un prix plus accessible. Les Bravia sont souvent cités pour la fidélité de leurs couleurs. Comparez les tests indépendants avant d'acheter.",
+    "sources": [
+      {
+        "title": "RTINGS — Best TVs",
+        "url": "https://www.rtings.com/tv/reviews/best/tv"
+      },
+      {
+        "title": "Darty — conseils TV",
+        "url": "https://www.darty.com/conseils/tv"
+      },
+      {
+        "title": "Site officiel Sony",
+        "url": "https://www.sony.fr/television"
+      }
+    ]
+  },
+  {
+    "id": "r-0005",
+    "collected_at": "2026-11-02T09:35:00+01:00",
+    "assistant": "chatgpt",
+    "question_id": "q05",
+    "answer": "Le bon choix dépend surtout de la pièce et de l'usage. Chez Samsung, les modèles QLED offrent un bon compromis pour les pièces lumineuses. LG reste une référence de l'OLED, avec des noirs très profonds. Comparez les tests indépendants avant d'acheter.",
+    "sources": [
+      {
+        "title": "Fnac — guide téléviseurs",
+        "url": "https://www.fnac.com/guide-tv"
+      },
+      {
+        "title": "01net — quel téléviseur choisir",
+        "url": "https://www.01net.com/guide-achat/tv"
+      }
+    ]
+  },
+  {
+    "id": "r-0001",
+    "collected_at": "2026-11-02T09:37:00+01:00",
+    "assistant": "chatgpt",
+    "question_id": "q01",
+    "answer": "Le bon choix dépend surtout de la pièce et de l'usage. Samsung, avec sa gamme Neo QLED, est souvent cité pour sa luminosité élevée. LG reste une référence de l'OLED, avec des noirs très profonds. Les Bravia sont souvent cités pour la fidélité de leurs couleurs. TCL offre un très bon rapport qualité-prix, notamment avec ses modèles Mini LED. Comparez les tests indépendants avant d'acheter.",
+    "sources": [
+      {
+        "title": "Darty — conseils TV",
+        "url": "https://www.darty.com/conseils/tv"
+      },
+      {
+        "title": "Site officiel Samsung",
+        "url": "https://www.samsung.com/fr/tvs/"
+      },
+      {
+        "title": "Site officiel TCL",
+        "url": "https://www.tcl.com/fr/fr/tvs"
+      }
+    ]
+  },
+  {
+    "id": "r-0055",
+    "collected_at": "2026-11-02T10:43:00+01:00",
+    "assistant": "gemini",
+    "question_id": "q15",
+    "answer": "Avec un budget serré, il faut arbitrer entre la taille et la qualité de la dalle. TCL offre un très bon rapport qualité-prix, notamment avec ses modèles Mini LED. La taille idéale dépend de la distance de visionnage.",
+    "sources": [
+      {
+        "title": "Darty — conseils TV",
+        "url": "https://www.darty.com/conseils/tv"
+      },
+      {
+        "title": "01net — quel téléviseur choisir",
+        "url": "https://www.01net.com/guide-achat/tv"
+      },
+      {
+        "title": "Site officiel TCL",
+        "url": "https://www.tcl.com/fr/fr/tvs"
+      }
+    ]
+  },
+  {
+    "id": "r-0056",
+    "collected_at": "2026-11-02T10:17:00+01:00",
+    "assistant": "gemini",
+    "question_id": "q16",
+    "answer": "Chaque technologie d'écran a ses forces. Les téléviseurs OLED de LG sont souvent recommandés pour le jeu grâce à leurs ports HDMI 2.1. Pensez à vérifier la garantie et le service après-vente.",
+    "sources": [
+      {
+        "title": "RTINGS — Best TVs",
+        "url": "https://www.rtings.com/tv/reviews/best/tv"
+      }
+    ]
+  },
+  {
+    "id": "r-0012",
+    "collected_at": "2026-11-02T09:21:00+01:00",
+    "assistant": "chatgpt",
+    "question_id": "q12",
+    "answer": "Avec un budget serré, il faut arbitrer entre la taille et la qualité de la dalle. Chez TCL, les modèles d'entrée de gamme restent intéressants pour un petit budget. Pensez à vérifier la garantie et le service après-vente.",
+    "sources": [
+      {
+        "title": "Fnac — guide téléviseurs",
+        "url": "https://www.fnac.com/guide-tv"
+      },
+      {
+        "title": "Darty — conseils TV",
+        "url": "https://www.darty.com/conseils/tv"
+      },
+      {
+        "title": "Site officiel TCL",
+        "url": "https://www.tcl.com/fr/fr/tvs"
+      }
+    ]
+  },
+  {
+    "id": "r-0022",
+    "collected_at": "2026-11-02T08:40:00Z",
+    "assistant": "perplexity",
+    "question_id": "q02",
+    "answer": "Le bon choix dépend surtout de la pièce et de l'usage. SAMSUNG figure régulièrement parmi les marques les plus vendues en France. TCL propose de grandes diagonales à prix contenu. La taille idéale dépend de la distance de visionnage.",
+    "sources": [
+      {
+        "title": "Darty — conseils TV",
+        "url": "https://www.darty.com/conseils/tv"
+      },
+      {
+        "title": "RTINGS — Best TVs",
+        "url": "https://www.rtings.com/tv/reviews/best/tv"
+      },
+      {
+        "title": "Site officiel TCL",
+        "url": "https://www.tcl.com/fr/fr/tvs"
+      }
+    ]
+  },
+  {
+    "id": "r-0027",
+    "collected_at": "2026-11-02T08:21:00Z",
+    "assistant": "perplexity",
+    "question_id": "q07",
+    "answer": "Pour jouer, regardez d'abord le HDMI 2.1, le taux de rafraîchissement et la latence. LG reste une référence de l'OLED, avec des noirs très profonds. La taille idéale dépend de la distance de visionnage.",
+    "sources": [
+      {
+        "title": "Darty — conseils TV",
+        "url": "https://www.darty.com/conseils/tv"
+      },
+      {
+        "title": "Fnac — guide téléviseurs",
+        "url": "https://www.fnac.com/guide-tv"
+      }
+    ]
+  },
+  {
+    "id": "r-0002",
+    "collected_at": "2026-11-02T09:22:00+01:00",
+    "assistant": "chatgpt",
+    "question_id": "q02",
+    "answer": "Le bon choix dépend surtout de la pièce et de l'usage. Samsung propose aussi des téléviseurs QD-OLED, appréciés pour leurs couleurs. TCL offre un très bon rapport qualité-prix, notamment avec ses modèles Mini LED. La taille idéale dépend de la distance de visionnage.",
+    "sources": [
+      {
+        "title": "Les Numériques — comparatif téléviseurs",
+        "url": "https://www.lesnumeriques.com/tv-televiseur/guide-achat"
+      }
+    ]
+  },
+  {
+    "id": "r-0046",
+    "collected_at": "2026-11-02T10:38:00+01:00",
+    "assistant": "gemini",
+    "question_id": "q06",
+    "answer": "Pour jouer, regardez d'abord le HDMI 2.1, le taux de rafraîchissement et la latence. Les téléviseurs OLED de LG sont souvent recommandés pour le jeu grâce à leurs ports HDMI 2.1. Comparez les tests indépendants avant d'acheter.",
+    "sources": [
+      {
+        "title": "RTINGS — Best TVs",
+        "url": "https://www.rtings.com/tv/reviews/best/tv"
+      },
+      {
+        "title": "01net — quel téléviseur choisir",
+        "url": "https://www.01net.com/guide-achat/tv"
+      }
+    ]
+  },
+  {
+    "id": "r-0021",
+    "collected_at": "2026-11-02T08:35:00Z",
+    "assistant": "perplexity",
+    "question_id": "q01",
+    "answer": "Le bon choix dépend surtout de la pièce et de l'usage. Le traitement d'image repose sur un algorithme d'upscaling qui améliore les contenus en basse définition. Plusieurs marques proposent des modèles adaptés à ce besoin. Pensez à vérifier la garantie et le service après-vente.",
+    "sources": [
+      {
+        "title": "Darty — conseils TV",
+        "url": "https://www.darty.com/conseils/tv"
+      },
+      {
+        "title": "Les Numériques — comparatif téléviseurs",
+        "url": "https://www.lesnumeriques.com/tv-televiseur/guide-achat"
+      }
+    ]
+  },
+  {
+    "id": "r-0037",
+    "collected_at": "2026-11-02T08:26:00Z",
+    "assistant": "perplexity",
+    "question_id": "q17",
+    "answer": "Chaque technologie d'écran a ses forces. Samsung, avec sa gamme Neo QLED, est souvent cité pour sa luminosité élevée. LG propose aussi des modèles QNED à un prix plus accessible. La taille idéale dépend de la distance de visionnage.",
+    "sources": [
+      {
+        "title": "Les Numériques — comparatif téléviseurs",
+        "url": "https://www.lesnumeriques.com/tv-televiseur/guide-achat"
+      },
+      {
+        "title": "01net — quel téléviseur choisir",
+        "url": "https://www.01net.com/guide-achat/tv"
+      },
+      {
+        "title": "Site officiel Samsung",
+        "url": "https://www.samsung.com/fr/tvs/"
+      }
+    ]
+  },
+  {
+    "id": "r-0052",
+    "collected_at": "2026-11-02T10:05:00+01:00",
+    "assistant": "gemini",
+    "question_id": "q12",
+    "answer": "Avec un budget serré, il faut arbitrer entre la taille et la qualité de la dalle. Le Samsung The Frame se distingue par son design proche d'un tableau. Chez TCL, les modèles d'entrée de gamme restent intéressants pour un petit budget. Comparez les tests indépendants avant d'acheter.",
+    "sources": [
+      {
+        "title": "RTINGS — Best TVs",
+        "url": "https://www.rtings.com/tv/reviews/best/tv"
+      },
+      {
+        "title": "Site officiel TCL",
+        "url": "https://www.tcl.com/fr/fr/tvs"
+      }
+    ]
+  },
+  {
+    "id": "r-0050",
+    "collected_at": "2026-11-02T10:30:00+01:00",
+    "assistant": "gemini",
+    "question_id": "q10",
+    "answer": "Pour jouer, regardez d'abord le HDMI 2.1, le taux de rafraîchissement et la latence. Chez Samsung, les modèles QLED offrent un bon compromis pour les pièces lumineuses. Les téléviseurs OLED de LG sont souvent recommandés pour le jeu grâce à leurs ports HDMI 2.1. Les Bravia sont souvent cités pour la fidélité de leurs couleurs. Comparez les tests indépendants avant d'acheter.",
+    "sources": [
+      {
+        "title": "Fnac — guide téléviseurs",
+        "url": "https://www.fnac.com/guide-tv"
+      },
+      {
+        "title": "Darty — conseils TV",
+        "url": "https://www.darty.com/conseils/tv"
+      },
+      {
+        "title": "Site officiel LG",
+        "url": "https://www.lg.com/fr/tv/"
+      },
+      {
+        "title": "Site officiel Sony",
+        "url": "https://www.sony.fr/television"
+      }
+    ]
+  },
+  {
+    "id": "r-0019",
+    "collected_at": "2026-11-02T09:20:00+01:00",
+    "assistant": "chatgpt",
+    "question_id": "q19",
+    "answer": "Chaque technologie d'écran a ses forces. SAMSUNG figure régulièrement parmi les marques les plus vendues en France. Pensez à vérifier la garantie et le service après-vente.",
+    "sources": [
+      {
+        "title": "01net — quel téléviseur choisir",
+        "url": "https://www.01net.com/guide-achat/tv"
+      },
+      {
+        "title": "RTINGS — Best TVs",
+        "url": "https://www.rtings.com/tv/reviews/best/tv"
+      }
+    ]
+  },
+  {
+    "id": "r-0014",
+    "collected_at": "2026-11-02T09:03:00+01:00",
+    "assistant": "chatgpt",
+    "question_id": "q14",
+    "answer": "Avec un budget serré, il faut arbitrer entre la taille et la qualité de la dalle. Le Samsung The Frame se distingue par son design proche d'un tableau. TCL offre un très bon rapport qualité-prix, notamment avec ses modèles Mini LED. Le traitement d'image repose sur un algorithme d'upscaling qui améliore les contenus en basse définition. Pensez à vérifier la garantie et le service après-vente.",
+    "sources": [
+      {
+        "title": "01net — quel téléviseur choisir",
+        "url": "https://www.01net.com/guide-achat/tv"
+      },
+      {
+        "title": "Fnac — guide téléviseurs",
+        "url": "https://www.fnac.com/guide-tv"
+      }
+    ]
+  },
+  {
+    "id": "r-0031",
+    "collected_at": "2026-11-02T08:12:00Z",
+    "assistant": "perplexity",
+    "question_id": "q11",
+    "answer": "Avec un budget serré, il faut arbitrer entre la taille et la qualité de la dalle. Chez Samsung, les modèles QLED offrent un bon compromis pour les pièces lumineuses. Les téléviseurs OLED de LG sont souvent recommandés pour le jeu grâce à leurs ports HDMI 2.1. Pensez à vérifier la garantie et le service après-vente.",
+    "sources": [
+      {
+        "title": "Les Numériques — comparatif téléviseurs",
+        "url": "https://www.lesnumeriques.com/tv-televiseur/guide-achat"
+      },
+      {
+        "title": "RTINGS — Best TVs",
+        "url": "https://www.rtings.com/tv/reviews/best/tv"
+      },
+      {
+        "title": "Site officiel LG",
+        "url": "https://www.lg.com/fr/tv/"
+      }
+    ]
+  },
+  {
+    "id": "r-0058",
+    "collected_at": "2026-11-02T10:40:00+01:00",
+    "assistant": "gemini",
+    "question_id": "q18",
+    "answer": "Chaque technologie d'écran a ses forces. Samsung Electronics met en avant ses dalles Neo QLED pour le HDR. Les téléviseurs OLED de LG sont souvent recommandés pour le jeu grâce à leurs ports HDMI 2.1. TCL propose de grandes diagonales à prix contenu. Comparez les tests indépendants avant d'acheter.",
+    "sources": [
+      {
+        "title": "Fnac — guide téléviseurs",
+        "url": "https://www.fnac.com/guide-tv"
+      },
+      {
+        "title": "Les Numériques — comparatif téléviseurs",
+        "url": "https://www.lesnumeriques.com/tv-televiseur/guide-achat"
+      },
+      {
+        "title": "Site officiel Samsung",
+        "url": "https://www.samsung.com/fr/tvs/"
+      }
+    ]
+  },
+  {
+    "id": "r-0023",
+    "collected_at": "2026-11-02T08:16:00Z",
+    "assistant": "perplexity",
+    "question_id": "q03",
+    "answer": "Le bon choix dépend surtout de la pièce et de l'usage. Les Bravia sont souvent cités pour la fidélité de leurs couleurs. La taille idéale dépend de la distance de visionnage.",
+    "sources": [
+      {
+        "title": "Les Numériques — comparatif téléviseurs",
+        "url": "https://www.lesnumeriques.com/tv-televiseur/guide-achat"
+      },
+      {
+        "title": "Site officiel Sony",
+        "url": "https://www.sony.fr/television"
+      }
+    ]
+  },
+  {
+    "id": "r-0033",
+    "collected_at": "2026-11-02T08:42:00Z",
+    "assistant": "perplexity",
+    "question_id": "q13",
+    "answer": "Avec un budget serré, il faut arbitrer entre la taille et la qualité de la dalle. TCL propose de grandes diagonales à prix contenu. Comparez les tests indépendants avant d'acheter.",
+    "sources": [
+      {
+        "title": "Les Numériques — comparatif téléviseurs",
+        "url": "https://www.lesnumeriques.com/tv-televiseur/guide-achat"
+      }
+    ]
+  },
+  {
+    "id": "r-0025",
+    "collected_at": "2026-11-02T08:26:00Z",
+    "assistant": "perplexity",
+    "question_id": "q05",
+    "answer": "Le bon choix dépend surtout de la pièce et de l'usage. Les téléviseurs OLED de LG sont souvent recommandés pour le jeu grâce à leurs ports HDMI 2.1. Sony met en avant la compatibilité de ses téléviseurs avec la PS5. Pensez à vérifier la garantie et le service après-vente.",
+    "sources": [
+      {
+        "title": "RTINGS — Best TVs",
+        "url": "https://www.rtings.com/tv/reviews/best/tv"
+      }
+    ]
+  },
+  {
+    "id": "r-0047",
+    "collected_at": "2026-11-02T10:05:00+01:00",
+    "assistant": "gemini",
+    "question_id": "q07",
+    "answer": "Pour jouer, regardez d'abord le HDMI 2.1, le taux de rafraîchissement et la latence. LG Electronics décline sa gamme OLED en plusieurs tailles. Sony met en avant la compatibilité de ses téléviseurs avec la PS5. Pensez à vérifier la garantie et le service après-vente.",
+    "sources": [
+      {
+        "title": "Fnac — guide téléviseurs",
+        "url": "https://www.fnac.com/guide-tv"
+      }
+    ]
+  },
+  {
+    "id": "r-0044",
+    "collected_at": "2026-11-02T10:17:00+01:00",
+    "assistant": "gemini",
+    "question_id": "q04",
+    "answer": "Le bon choix dépend surtout de la pièce et de l'usage. Les téléviseurs OLED de LG sont souvent recommandés pour le jeu grâce à leurs ports HDMI 2.1. TCL offre un très bon rapport qualité-prix, notamment avec ses modèles Mini LED. La taille idéale dépend de la distance de visionnage.",
+    "sources": [
+      {
+        "title": "Fnac — guide téléviseurs",
+        "url": "https://www.fnac.com/guide-tv"
+      },
+      {
+        "title": "RTINGS — Best TVs",
+        "url": "https://www.rtings.com/tv/reviews/best/tv"
+      }
+    ]
+  },
+  {
+    "id": "r-0057",
+    "collected_at": "2026-11-02T10:18:00+01:00",
+    "assistant": "gemini",
+    "question_id": "q17",
+    "answer": "Chaque technologie d'écran a ses forces. Samsung Electronics met en avant ses dalles Neo QLED pour le HDR. Les téléviseurs OLED de LG sont souvent recommandés pour le jeu grâce à leurs ports HDMI 2.1. Pensez à vérifier la garantie et le service après-vente.",
+    "sources": [
+      {
+        "title": "RTINGS — Best TVs",
+        "url": "https://www.rtings.com/tv/reviews/best/tv"
+      },
+      {
+        "title": "Site officiel Samsung",
+        "url": "https://www.samsung.com/fr/tvs/"
+      }
+    ]
+  },
+  {
+    "id": "r-0010",
+    "collected_at": "2026-11-02T09:36:00+01:00",
+    "assistant": "chatgpt",
+    "question_id": "q10",
+    "answer": "Pour jouer, regardez d'abord le HDMI 2.1, le taux de rafraîchissement et la latence. Plusieurs marques proposent des modèles adaptés à ce besoin. Comparez les tests indépendants avant d'acheter.",
+    "sources": [
+      {
+        "title": "01net — quel téléviseur choisir",
+        "url": "https://www.01net.com/guide-achat/tv"
+      },
+      {
+        "title": "RTINGS — Best TVs",
+        "url": "https://www.rtings.com/tv/reviews/best/tv"
+      },
+      {
+        "title": "Site officiel",
+        "url": "https://www.samsung.com/fr/tvs/"
+      }
+    ]
+  },
+  {
+    "id": "r-0007",
+    "collected_at": "2026-11-02T09:10:00+01:00",
+    "assistant": "chatgpt",
+    "question_id": "q07",
+    "answer": "Pour jouer, regardez d'abord le HDMI 2.1, le taux de rafraîchissement et la latence. Le Samsung The Frame se distingue par son design proche d'un tableau. LG reste une référence de l'OLED, avec des noirs très profonds. Pensez à vérifier la garantie et le service après-vente.",
+    "sources": [
+      {
+        "title": "Les Numériques — comparatif téléviseurs",
+        "url": "https://www.lesnumeriques.com/tv-televiseur/guide-achat"
+      },
+      {
+        "title": "Darty — conseils TV",
+        "url": "https://www.darty.com/conseils/tv"
+      },
+      {
+        "title": "Site officiel LG",
+        "url": "https://www.lg.com/fr/tv/"
+      }
+    ]
+  },
+  {
+    "id": "r-0036",
+    "collected_at": "2026-11-02T08:29:00Z",
+    "assistant": "perplexity",
+    "question_id": "q16",
+    "answer": "Chaque technologie d'écran a ses forces. SAMSUNG figure régulièrement parmi les marques les plus vendues en France. LG reste une référence de l'OLED, avec des noirs très profonds. Pensez à vérifier la garantie et le service après-vente.",
+    "sources": [
+      {
+        "title": "Les Numériques — comparatif téléviseurs",
+        "url": "https://www.lesnumeriques.com/tv-televiseur/guide-achat"
+      },
+      {
+        "title": "Site officiel LG",
+        "url": "https://www.lg.com/fr/tv/"
+      }
+    ]
+  },
+  {
+    "id": "r-0015",
+    "collected_at": "2026-11-02T09:04:00+01:00",
+    "assistant": "chatgpt",
+    "question_id": "q15",
+    "answer": "Avec un budget serré, il faut arbitrer entre la taille et la qualité de la dalle. Sony est réputé pour son traitement d'image, notamment sur le sport. TCL offre un très bon rapport qualité-prix, notamment avec ses modèles Mini LED. Pensez à vérifier la garantie et le service après-vente.",
+    "sources": [
+      {
+        "title": "RTINGS — Best TVs",
+        "url": "https://www.rtings.com/tv/reviews/best/tv"
+      },
+      {
+        "title": "Fnac — guide téléviseurs",
+        "url": "https://www.fnac.com/guide-tv"
+      },
+      {
+        "title": "Site officiel Sony",
+        "url": "https://www.sony.fr/television"
+      }
+    ]
+  },
+  {
+    "id": "r-0039",
+    "collected_at": "2026-11-02T08:08:00Z",
+    "assistant": "perplexity",
+    "question_id": "q19",
+    "answer": "Chaque technologie d'écran a ses forces. Plusieurs marques proposent des modèles adaptés à ce besoin. La taille idéale dépend de la distance de visionnage.",
+    "sources": [
+      {
+        "title": "Les Numériques — comparatif téléviseurs",
+        "url": "https://www.lesnumeriques.com/tv-televiseur/guide-achat"
+      }
+    ]
+  },
+  {
+    "id": "r-0049",
+    "collected_at": "2026-11-02T10:19:00+01:00",
+    "assistant": "gemini",
+    "question_id": "q09",
+    "answer": "Pour jouer, regardez d'abord le HDMI 2.1, le taux de rafraîchissement et la latence. TCL propose de grandes diagonales à prix contenu. Pensez à vérifier la garantie et le service après-vente.",
+    "sources": [
+      {
+        "title": "Les Numériques — comparatif téléviseurs",
+        "url": "https://www.lesnumeriques.com/tv-televiseur/guide-achat"
+      },
+      {
+        "title": "RTINGS — Best TVs",
+        "url": "https://www.rtings.com/tv/reviews/best/tv"
+      },
+      {
+        "title": "Site officiel TCL",
+        "url": "https://www.tcl.com/fr/fr/tvs"
+      }
+    ]
+  },
+  {
+    "id": "r-0017",
+    "collected_at": "2026-11-02T09:03:00+01:00",
+    "assistant": "chatgpt",
+    "question_id": "q17",
+    "answer": "Chaque technologie d'écran a ses forces. Les téléviseurs OLED de LG sont souvent recommandés pour le jeu grâce à leurs ports HDMI 2.1. Sony met en avant la compatibilité de ses téléviseurs avec la PS5. Comparez les tests indépendants avant d'acheter.",
+    "sources": [
+      {
+        "title": "01net — quel téléviseur choisir",
+        "url": "https://www.01net.com/guide-achat/tv"
+      },
+      {
+        "title": "Site officiel LG",
+        "url": "https://www.lg.com/fr/tv/"
+      },
+      {
+        "title": "Site officiel Sony",
+        "url": "https://www.sony.fr/television"
+      }
+    ]
+  }
+]

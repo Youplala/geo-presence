@@ -43,6 +43,7 @@ export function KpiBanner({ report, metric }: { report: Report; metric: Metric }
           <span className="kpi-tag">
             {s.rank ?? '—'}
             {s.rank === 1 ? 'er' : 'e'} / {s.brandCount}
+            {s.tied && ' ex æquo'}
           </span>
         </header>
         <ul className="kpi-bars">

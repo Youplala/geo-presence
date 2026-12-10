@@ -1590,3 +1590,37 @@ button:focus-visible {
   padding: 40px 0;
   text-align: center;
 }
+
+.coverage-notes {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.coverage-notes p {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.note-icon {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #e8eaee;
+  color: var(--text-secondary);
+  font-size: 10px;
+  font-weight: 700;
+  transform: translateY(2px);
+}
+
+.note-icon.is-warn {
+  background: var(--warning-background);
+  color: var(--warning-text);
+}

@@ -10,6 +10,8 @@ export type TrackedSummary = {
   deltaPoints: number | null
   /** 1 = highest rate among all brands this week */
   rank: number | null
+  /** another brand has exactly the same rate */
+  tied: boolean
   brandCount: number
   mentionPercent: number | null
   citationPercent: number | null
@@ -47,6 +49,7 @@ export function trackedSummary(report: Report, metric: Metric): TrackedSummary |
     deltaPoints:
       ratePercent !== null && previousPercent !== null ? ratePercent - previousPercent : null,
     rank: ratePercent === null ? null : 1 + others.filter((r) => r > ratePercent).length,
+    tied: ratePercent !== null && others.filter((r) => r === ratePercent).length > 1,
     brandCount: report.brands.length,
     mentionPercent: toPercent(latest.brands[brand].rates.mention),
     citationPercent: toPercent(latest.brands[brand].rates.citation),

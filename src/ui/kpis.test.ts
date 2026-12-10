@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import aliases from '../../data/aliases.json'
 import config from '../../data/config.json'
 import responses from '../../data/responses.json'
+import edgeCases from '../../data/samples/2-cas-limites.json'
 import { analyze } from '../domain/analyze'
 import { trackedSummary } from './kpis'
 
@@ -40,5 +41,13 @@ describe('trackedSummary', () => {
     const summary = trackedSummary(report, 'presence')
     expect(summary?.mentionPercent).toBe(70)
     expect(summary?.citationPercent).toBe(28)
+  })
+
+  it('flags a shared rank (ex aequo)', () => {
+    // Week S50 of the edge cases: TCL 100 %, Samsung, LG and Sony all at 0 %.
+    const summary = trackedSummary(analyze(config, edgeCases, aliases), 'mention')
+    expect(summary?.rank).toBe(2)
+    expect(summary?.tied).toBe(true)
+    expect(trackedSummary(report, 'presence')?.tied).toBe(false)
   })
 })

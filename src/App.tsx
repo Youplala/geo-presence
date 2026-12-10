@@ -129,7 +129,7 @@ export function App() {
       )}
       {panel === 'quality' && report && (
         <Drawer label="Qualité des données" modal onClose={() => setPanel(null)}>
-          <QualityPanel quality={report.quality} />
+          <QualityPanel report={report} />
         </Drawer>
       )}
     </div>

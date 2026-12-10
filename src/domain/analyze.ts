@@ -44,13 +44,16 @@ export type CombinedWeek = {
   brands: Record<string, BrandStats>
 }
 
+/** Where a record belongs: assistant, calendar week label, question. */
+export type Located = { assistant: string; week: string; questionId: string }
+
 export type QualityReport = {
   /** number of records read from the file */
   records: number
   duplicates: { keptId: string; ignoredIds: string[] }[]
   conflicts: { keptId: string; ignoredIds: string[] }[]
-  failed: { id: string; error: string }[]
-  empty: string[]
+  failed: (Located & { id: string; error: string })[]
+  empty: (Located & { id: string })[]
   missing: { assistant: string; week: string; questionId: string }[]
   rejected: { id: string; reason: string }[]
 }
@@ -125,8 +128,11 @@ export function analyze(config: Config, raw: unknown, aliases: Aliases): Report 
   const valid = new Map<string, Dated>()
   for (const [key, r] of responses) {
     if (isValid(r)) valid.set(key, r)
-    else if (r.error) quality.failed.push({ id: r.id, error: r.error })
-    else quality.empty.push(r.id)
+    else {
+      const where = { assistant: r.assistant, week: r.week.label, questionId: r.question_id }
+      if (r.error) quality.failed.push({ id: r.id, error: r.error, ...where })
+      else quality.empty.push({ id: r.id, ...where })
+    }
   }
 
   // 4. Counts per assistant × week, then rates.

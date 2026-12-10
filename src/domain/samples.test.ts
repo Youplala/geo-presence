@@ -21,7 +21,7 @@ describe('sample import files', () => {
     expect(report.weeks.map((w) => w.label)).toEqual(['S49 · 30/11', 'S50 · 07/12'])
     expect(report.quality.duplicates).toEqual([{ keptId: 'ex-01', ignoredIds: ['ex-02'] }])
     expect(report.quality.conflicts).toEqual([{ keptId: 'ex-04', ignoredIds: ['ex-03'] }])
-    expect(report.quality.empty).toEqual(['ex-05'])
+    expect(report.quality.empty.map((e) => e.id)).toEqual(['ex-05'])
     expect(report.quality.rejected.map((r) => r.id)).toEqual(['ex-06', 'ex-07', 'ex-08'])
     const cell = (assistant: string, start: string) =>
       report.cells.find((c) => c.assistant === assistant && c.week.start === start)

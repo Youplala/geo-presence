@@ -36,7 +36,7 @@ describe('analyze on the provided dataset', () => {
       'r-0174',
       'r-0212',
     ])
-    expect(report.quality.empty).toEqual(['r-0134'])
+    expect(report.quality.empty.map((e) => e.id)).toEqual(['r-0134'])
   })
 
   it('reports the 6 missing Gemini responses of the week of 23/11', () => {

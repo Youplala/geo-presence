@@ -89,8 +89,18 @@ describe('analyze: data quality', () => {
     )
     expect(cell(report, 'chatgpt', '2026-11-02').valid).toBe(1)
     expect(cell(report, 'chatgpt', '2026-11-02').brands.Samsung.rates.presence).toBe(1)
-    expect(report.quality.failed).toEqual([{ id: 'timeout', error: 'timeout' }])
-    expect(report.quality.empty).toEqual(['empty'])
+    expect(report.quality.failed).toEqual([
+      {
+        id: 'timeout',
+        error: 'timeout',
+        assistant: 'chatgpt',
+        week: 'S45 · 02/11',
+        questionId: 'q02',
+      },
+    ])
+    expect(report.quality.empty).toEqual([
+      { id: 'empty', assistant: 'gemini', week: 'S45 · 02/11', questionId: 'q01' },
+    ])
   })
 
   it('counts a duplicate once and reports it', () => {

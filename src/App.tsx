@@ -1,12 +1,12 @@
 import { useState } from 'react'
-import type { Metric } from './domain/analyze'
+import { METRICS, type Metric } from './domain/analyze'
 import { AssistantCards } from './ui/AssistantCards'
 import { buildColumnGroups } from './ui/columns'
 import { DetailPanel } from './ui/DetailPanel'
 import { PresenceMatrix } from './ui/PresenceMatrix'
 import { Sidebar } from './ui/Sidebar'
 import { TrendChart } from './ui/TrendChart'
-import { assistantLabel } from './ui/theme'
+import { METRIC_DEFINITIONS, METRIC_LABELS } from './ui/theme'
 import { useGeoData } from './ui/useGeoData'
 import './ui/app.css'
 
@@ -29,6 +29,14 @@ export function App() {
         <p className="muted">
           {config.client.name} · {config.market}
         </p>
+        {report && (
+          <p className="header-stats">
+            <span>{report.weeks.length} semaines</span>
+            <span>{report.assistants.length} assistants</span>
+            <span>{report.brands.length} marques</span>
+            <span>{report.quality.records} enregistrements</span>
+          </p>
+        )}
       </header>
       <div className={selected ? 'layout has-detail' : 'layout'}>
         <Sidebar data={data} metric={metric} onMetricChange={setMetric} />
@@ -47,14 +55,20 @@ export function App() {
             </>
           ) : (
             <div className="empty">
-              <p>
-                Suivi GEO mesure, semaine après semaine, la part des réponses des assistants IA (
-                {config.assistants.map(assistantLabel).join(', ')}) où votre marque et ses
-                concurrents sont présents.
-              </p>
+              <h2>Où votre marque apparaît-elle dans les réponses des assistants IA ?</h2>
+              <ul className="empty-concepts">
+                {METRICS.map((m) => (
+                  <li key={m}>
+                    <strong>{METRIC_LABELS[m]}</strong>
+                    <span>{METRIC_DEFINITIONS[m]}</span>
+                  </li>
+                ))}
+              </ul>
+              <button type="button" className="primary big" onClick={data.loadSample}>
+                Charger les données d’exemple
+              </button>
               <p className="muted">
-                Pour commencer, importez un fichier de réponses ou chargez les données d’exemple
-                dans le panneau de gauche.
+                ou importez un fichier de réponses depuis le panneau de gauche
               </p>
             </div>
           )}

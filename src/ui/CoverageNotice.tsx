@@ -1,25 +1,20 @@
 import type { Report } from '../domain/analyze'
 import { weeksWithDifferentQuestions } from '../domain/coverage'
-import { assistantLabel, formatCoverage } from './theme'
 
-/** One line per week where the assistants are not computed on the same questions. */
+/** One legend line: what the pill means, and which weeks compare assistants on different questions. */
 export function CoverageNotice({ report }: { report: Report }) {
-  const lines = weeksWithDifferentQuestions(report).map(({ week, cells }) => {
-    const detail = cells
-      .map((c) => `${assistantLabel(c.assistant)} ${formatCoverage(c.valid, c.expected)}`)
-      .join(', ')
-    return `${week.label} : les assistants ne sont pas calculés sur les mêmes questions (${detail}).`
-  })
-
-  if (lines.length === 0) return null
+  const weeks = weeksWithDifferentQuestions(report).map(({ week }) => week.label.split(' · ')[0])
   return (
-    <div className="notice" role="note">
-      {lines.map((line) => (
-        <p key={line}>
-          <span aria-hidden="true">⚠ </span>
-          {line}
-        </p>
-      ))}
-    </div>
+    <p className="coverage-legend">
+      <span className="missing-pill">−n</span> questions sans réponse valide
+      {weeks.length > 0 && (
+        <>
+          <span className="dot" aria-hidden="true">
+            ·
+          </span>
+          <strong>{weeks.join(', ')}</strong> : assistants comparés sur des questions différentes
+        </>
+      )}
+    </p>
   )
 }

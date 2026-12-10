@@ -64,6 +64,8 @@ export function Sidebar({ data, metric, onMetricChange }: Props) {
         <p className="muted">{METRIC_DEFINITIONS[metric]}</p>
       </section>
 
+      {data.report && <QualityPanel quality={data.report.quality} />}
+
       <AliasEditor
         brands={brands}
         aliases={data.aliases}
@@ -71,8 +73,10 @@ export function Sidebar({ data, metric, onMetricChange }: Props) {
         onReset={data.resetAliases}
       />
 
-      <section>
-        <h2>Configuration</h2>
+      <details className="sidebar-details">
+        <summary>
+          <h2>Configuration</h2>
+        </summary>
         <dl className="config">
           <dt>Marque suivie</dt>
           <dd>
@@ -88,9 +92,7 @@ export function Sidebar({ data, metric, onMetricChange }: Props) {
           <dd>{config.market}</dd>
         </dl>
         <p className="muted">En lecture seule.</p>
-      </section>
-
-      {data.report && <QualityPanel quality={data.report.quality} />}
+      </details>
     </aside>
   )
 }

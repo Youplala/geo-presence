@@ -24,11 +24,10 @@ export function TrendChart({ report, metric }: { report: Report; metric: Metric 
 
   return (
     <section className="section">
-      <h2>Évolution</h2>
-      <p className="muted">
-        Taux combiné de {METRIC_LABELS[metric].toLowerCase()}, tous assistants ensemble. Au-dessus
-        du graphique : réponses valides / réponses attendues.
-      </p>
+      <h2>
+        Évolution{' '}
+        <span className="h-sub">· taux combiné de {METRIC_LABELS[metric].toLowerCase()}</span>
+      </h2>
       <BrandLegend brands={brands} />
       <ResponsiveContainer width="100%" height={320}>
         <LineChart data={combined} margin={{ top: 24, right: 56, bottom: 0, left: 0 }}>

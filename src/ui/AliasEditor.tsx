@@ -17,10 +17,7 @@ export function AliasEditor({ brands, aliases, onChange, onReset }: Props) {
   return (
     <section>
       <h2>Alias</h2>
-      <p className="muted">
-        Noms propres à une seule marque. Une technologie partagée (OLED, QLED…) n’est jamais un
-        alias.
-      </p>
+      <p className="muted">Gammes propres à une marque (Bravia → Sony).</p>
       <div className="aliases">
         {brands.map((brand) => (
           <BrandAliases

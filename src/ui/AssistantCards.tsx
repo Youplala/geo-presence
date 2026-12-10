@@ -3,17 +3,15 @@ import type { Metric, Report } from '../domain/analyze'
 import { AssistantBadge } from './AssistantBadge'
 import { BrandChip, BrandLegend } from './BrandLegend'
 import { percentOf, RATE_AXIS, type WeekStats, WeekTick, WeekTooltip } from './charts'
-import { brandColor, COLORS, formatCoverage, formatRate, hasGaps, METRIC_LABELS } from './theme'
+import { brandColor, COLORS, formatCoverage, formatRate, hasGaps } from './theme'
 
 /** One card per assistant, same chart, same axis, same brand order and colors. */
 export function AssistantCards({ report, metric }: { report: Report; metric: Metric }) {
   return (
     <section className="section">
-      <h2>Par assistant</h2>
-      <p className="muted">
-        Taux de {METRIC_LABELS[metric].toLowerCase()} par semaine. Même axe de 0 à 100 % sur les
-        trois cartes : les hauteurs se comparent d’un assistant à l’autre.
-      </p>
+      <h2>
+        Par assistant <span className="h-sub">· même échelle 0–100 %</span>
+      </h2>
       <BrandLegend brands={report.brands} />
       <div className="cards">
         {report.assistants.map((assistant) => (

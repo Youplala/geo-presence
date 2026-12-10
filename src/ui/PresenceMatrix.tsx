@@ -1,17 +1,10 @@
+import { useEffect } from 'react'
 import type { Metric, Report } from '../domain/analyze'
 import { AssistantBadge } from './AssistantBadge'
 import { BrandChip } from './BrandLegend'
 import { CoverageNotice } from './CoverageNotice'
 import { ALL_ASSISTANTS, type Column, type ColumnGroup, columnLabel } from './columns'
-import {
-  COLORS,
-  formatCoverage,
-  formatRate,
-  hasGaps,
-  METRIC_LABELS,
-  RATE_RAMP,
-  rampStep,
-} from './theme'
+import { COLORS, formatCoverage, formatRate, METRIC_LABELS, RATE_RAMP, rampStep } from './theme'
 
 type Props = {
   report: Report
@@ -23,19 +16,28 @@ type Props = {
 
 /** Heatmap: one row per brand, one column per assistant × week. A click opens the detail. */
 export function PresenceMatrix({ report, groups, metric, selectedKey, onSelect }: Props) {
+  // Keep the selected column visible when the detail panel narrows the matrix.
+  useEffect(() => {
+    if (!selectedKey) return
+    document
+      .querySelector(`[data-column="${selectedKey}"]`)
+      ?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' })
+  }, [selectedKey])
+
   const metricName = METRIC_LABELS[metric].toLowerCase()
   const tracked = report.brands[0]
-  // The first column of each group gets a thicker left border.
-  const columns = groups.flatMap((g) => g.columns.map((column, i) => ({ column, first: i === 0 })))
+  // An empty spacer column separates the groups (tiles keep their own rounded shape).
+  const columns = groups.flatMap((g, gi) =>
+    g.columns.map((column, i) => ({ column, gapBefore: gi > 0 && i === 0 })),
+  )
 
   return (
     <section className="section">
       <h2>Taux de {metricName} par marque, assistant et semaine</h2>
-      <p className="muted">
-        Part des réponses valides. « Tous assistants » est le taux combiné : total des réponses avec{' '}
-        {metricName} ÷ total des réponses valides. Cliquez sur une colonne pour le détail.
-      </p>
-      <RampLegend />
+      <div className="section-sub">
+        <RampLegend />
+        <span className="muted">Cliquez une colonne pour le détail</span>
+      </div>
 
       <div className="matrix-scroll">
         <table className="matrix">
@@ -44,33 +46,40 @@ export function PresenceMatrix({ report, groups, metric, selectedKey, onSelect }
               <th rowSpan={2} scope="col" className="matrix-corner">
                 Marque
               </th>
-              {groups.map((g) => (
+              {groups.map((g, i) => [
+                i > 0 && <th key={`gap-${g.assistant}`} className="group-gap" />,
                 <th
                   key={g.assistant}
                   colSpan={g.columns.length}
                   scope="colgroup"
-                  className="group-start"
+                  className="group-head"
                 >
                   {g.assistant === ALL_ASSISTANTS ? (
                     columnLabel(g.assistant)
                   ) : (
                     <AssistantBadge assistant={g.assistant} />
                   )}
-                </th>
-              ))}
+                </th>,
+              ])}
             </tr>
             <tr>
-              {columns.map(({ column, first }) => (
+              {columns.map(({ column, gapBefore }) => [
+                gapBefore && <th key={`gap-${column.key}`} className="group-gap" />,
                 <th
                   key={column.key}
                   scope="col"
-                  className={cellClass(first, column.key === selectedKey)}
+                  data-column={column.key}
+                  className={cellClass(column.key === selectedKey)}
                 >
-                  <button type="button" onClick={() => onSelect(column.key)}>
+                  <button
+                    type="button"
+                    title={coverageTitle(column)}
+                    onClick={() => onSelect(column.key)}
+                  >
                     <WeekHeader column={column} />
                   </button>
-                </th>
-              ))}
+                </th>,
+              ])}
             </tr>
           </thead>
           <tbody>
@@ -79,16 +88,17 @@ export function PresenceMatrix({ report, groups, metric, selectedKey, onSelect }
                 <th scope="row">
                   <BrandChip brands={report.brands} brand={brand} /> {brand}
                 </th>
-                {columns.map(({ column, first }) => (
+                {columns.map(({ column, gapBefore }) => [
+                  gapBefore && <td key={`gap-${column.key}`} className="group-gap" />,
                   <RateCell
                     key={column.key}
                     brand={brand}
                     column={column}
                     metric={metric}
-                    className={cellClass(first, column.key === selectedKey)}
+                    className={cellClass(column.key === selectedKey)}
                     onSelect={onSelect}
-                  />
-                ))}
+                  />,
+                ])}
               </tr>
             ))}
           </tbody>
@@ -100,18 +110,22 @@ export function PresenceMatrix({ report, groups, metric, selectedKey, onSelect }
   )
 }
 
-const cellClass = (first: boolean, selected: boolean) =>
-  [first && 'group-start', selected && 'is-selected'].filter(Boolean).join(' ') || undefined
+const cellClass = (selected: boolean) => (selected ? 'is-selected' : undefined)
 
-/** Week number, Monday, then valid / expected responses (amber when some are missing). */
+const coverageTitle = (column: Column) => {
+  const missing = column.expected - column.valid
+  return `${column.week.label} : ${formatCoverage(column.valid, column.expected)} réponses valides${missing ? ` (${missing} sans réponse valide)` : ''}`
+}
+
+/** Week number and a pill with the number of questions without a valid response. */
 function WeekHeader({ column }: { column: Column }) {
-  const [weekNumber, monday] = column.week.label.split(' · ')
+  const [weekNumber] = column.week.label.split(' · ')
+  const missing = column.expected - column.valid
   return (
     <>
       <span className="week-number">{weekNumber}</span>
-      <span className="muted">{monday}</span>
-      <span className={hasGaps(column.valid, column.expected) ? 'warn-text' : 'muted'}>
-        {formatCoverage(column.valid, column.expected)}
+      <span className={missing ? 'missing-pill' : 'missing-pill is-empty'}>
+        {missing ? `−${missing}` : ''}
       </span>
     </>
   )

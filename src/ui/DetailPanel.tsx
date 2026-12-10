@@ -49,7 +49,10 @@ export function DetailPanel({ report, column, metric, questionText, onClose }: P
           ×
         </button>
       </header>
-      <p className={hasGaps(column.valid, column.expected) ? 'warn-text' : 'muted'}>
+      <p className="muted coverage-line">
+        {hasGaps(column.valid, column.expected) && (
+          <span className="missing-pill">−{column.expected - column.valid}</span>
+        )}
         {formatCoverage(column.valid, column.expected)} réponses valides
       </p>
 

@@ -15,6 +15,12 @@ export type TrackedSummary = {
   citationPercent: number | null
   best: { assistant: string; ratePercent: number } | null
   worst: { assistant: string; ratePercent: number } | null
+  /** every brand, highest rate first */
+  ranking: { brand: string; ratePercent: number | null }[]
+  /** every assistant with a rate, highest first */
+  byAssistant: { assistant: string; ratePercent: number }[]
+  /** combined rate of the tracked brand, week by week */
+  trend: (number | null)[]
 }
 
 /** Headline figures of the tracked brand for the latest calendar week (combined rate). */
@@ -44,6 +50,11 @@ export function trackedSummary(report: Report, metric: Metric): TrackedSummary |
     brandCount: report.brands.length,
     mentionPercent: toPercent(latest.brands[brand].rates.mention),
     citationPercent: toPercent(latest.brands[brand].rates.citation),
+    ranking: report.brands
+      .map((b) => ({ brand: b, ratePercent: toPercent(latest.brands[b].rates[metric]) }))
+      .sort((a, b) => (b.ratePercent ?? -1) - (a.ratePercent ?? -1)),
+    byAssistant,
+    trend: report.combined.map((w) => toPercent(w.brands[brand].rates[metric])),
     best: byAssistant[0] ?? null,
     worst: byAssistant.length > 1 ? (byAssistant.at(-1) ?? null) : null,
   }

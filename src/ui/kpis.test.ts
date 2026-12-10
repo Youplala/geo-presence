@@ -20,6 +20,22 @@ describe('trackedSummary', () => {
     expect(summary?.worst).toEqual({ assistant: 'gemini', ratePercent: 57 })
   })
 
+  it('ranks every brand and lists every assistant for the latest week', () => {
+    const summary = trackedSummary(report, 'presence')
+    expect(summary?.ranking.map((r) => [r.brand, r.ratePercent])).toEqual([
+      ['Samsung', 70],
+      ['LG', 53],
+      ['Sony', 47],
+      ['TCL', 36],
+    ])
+    expect(summary?.byAssistant.map((a) => a.assistant)).toEqual([
+      'perplexity',
+      'chatgpt',
+      'gemini',
+    ])
+    expect(summary?.trend).toEqual([60, 71, 51, 70])
+  })
+
   it('gives mention and citation of the tracked brand for the same week', () => {
     const summary = trackedSummary(report, 'presence')
     expect(summary?.mentionPercent).toBe(70)

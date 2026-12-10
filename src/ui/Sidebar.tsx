@@ -31,7 +31,7 @@ export function Sidebar(props: Props) {
       <section>
         <h2>Données</h2>
         <label className="button">
-          <input type="file" accept=".json,application/json" onChange={onFile} />
+          <input type="file" accept=".json,application/json" onChange={onFile} hidden />
           Importer un fichier
         </label>
         <button type="button" onClick={data.loadSample}>

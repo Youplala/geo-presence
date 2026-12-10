@@ -1585,3 +1585,8 @@ button:focus-visible {
 .empty .error {
   width: 100%;
 }
+
+.chart-placeholder {
+  padding: 40px 0;
+  text-align: center;
+}

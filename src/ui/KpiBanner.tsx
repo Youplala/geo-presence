@@ -27,7 +27,7 @@ export function KpiBanner({ report, metric }: { report: Report; metric: Metric }
         </header>
         <div className="kpi-hero-body">
           <span className="kpi-value">{pct(s.ratePercent)}</span>
-          <Sparkline values={s.trend} color={color} />
+          {s.trend.length > 1 && <Sparkline values={s.trend} color={color} />}
         </div>
         {s.deltaPoints !== null && (
           <span className={`delta is-${trend}`}>

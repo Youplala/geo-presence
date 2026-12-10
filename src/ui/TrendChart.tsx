@@ -36,67 +36,75 @@ export function TrendChart({ report, metric, focus, onFocus }: Props) {
         Évolution{' '}
         <span className="h-sub">· taux combiné de {METRIC_LABELS[metric].toLowerCase()}</span>
       </h2>
-      <BrandLegend brands={brands} focus={focus} onFocus={onFocus} />
-      <ResponsiveContainer width="100%" height={320}>
-        <LineChart data={combined} margin={{ top: 24, right: 56, bottom: 0, left: 0 }}>
-          <CartesianGrid vertical={false} stroke={COLORS.grid} />
-          <XAxis
-            dataKey={(w: WeekStats) => w.week.label}
-            interval={0}
-            padding={X_PADDING}
-            tick={{ fontSize: 12, fill: COLORS.text }}
-            tickLine={false}
-            axisLine={{ stroke: COLORS.grid }}
-          />
-          <XAxis
-            xAxisId="coverage"
-            orientation="top"
-            dataKey={(w: WeekStats) => w.week.start}
-            interval={0}
-            padding={X_PADDING}
-            height={1}
-            tickLine={false}
-            axisLine={false}
-            tick={(p) => (
-              <WeekTick
-                x={p.x}
-                y={p.y}
-                value={p.payload?.value}
-                weeks={combined}
-                showLabel={false}
+      {combined.length < 2 ? (
+        <p className="muted chart-placeholder">
+          L’évolution s’affiche à partir de deux semaines de données.
+        </p>
+      ) : (
+        <>
+          <BrandLegend brands={brands} focus={focus} onFocus={onFocus} />
+          <ResponsiveContainer width="100%" height={320}>
+            <LineChart data={combined} margin={{ top: 24, right: 56, bottom: 0, left: 0 }}>
+              <CartesianGrid vertical={false} stroke={COLORS.grid} />
+              <XAxis
+                dataKey={(w: WeekStats) => w.week.label}
+                interval={0}
+                padding={X_PADDING}
+                tick={{ fontSize: 12, fill: COLORS.text }}
+                tickLine={false}
+                axisLine={{ stroke: COLORS.grid }}
               />
-            )}
-          />
-          <YAxis {...RATE_AXIS} width={44} />
-          <Tooltip
-            cursor={{ stroke: COLORS.textSecondary, strokeWidth: 1 }}
-            isAnimationActive={false}
-            content={({ active, payload }) => {
-              const stats = payload?.[0]?.payload as WeekStats | undefined
-              return active && stats ? (
-                <WeekTooltip stats={stats} brands={brands} metric={metric} />
-              ) : null
-            }}
-          />
-          {drawOrder.map((brand) => (
-            <Line
-              key={brand}
-              name={brand}
-              dataKey={(w: WeekStats) => percentOf(w, brand, metric)}
-              stroke={brandColor(brands, brand)}
-              strokeOpacity={focusOpacity(focus, brand)}
-              strokeWidth={brand === tracked ? 3.5 : 2}
-              dot={
-                brand === tracked
-                  ? endLabelDot(combined.length - 1, brandColor(brands, brand))
-                  : { r: 3, fill: brandColor(brands, brand), strokeWidth: 0 }
-              }
-              activeDot={{ r: 5, stroke: COLORS.surface, strokeWidth: 2 }}
-              isAnimationActive={false}
-            />
-          ))}
-        </LineChart>
-      </ResponsiveContainer>
+              <XAxis
+                xAxisId="coverage"
+                orientation="top"
+                dataKey={(w: WeekStats) => w.week.start}
+                interval={0}
+                padding={X_PADDING}
+                height={1}
+                tickLine={false}
+                axisLine={false}
+                tick={(p) => (
+                  <WeekTick
+                    x={p.x}
+                    y={p.y}
+                    value={p.payload?.value}
+                    weeks={combined}
+                    showLabel={false}
+                  />
+                )}
+              />
+              <YAxis {...RATE_AXIS} width={44} />
+              <Tooltip
+                cursor={{ stroke: COLORS.textSecondary, strokeWidth: 1 }}
+                isAnimationActive={false}
+                content={({ active, payload }) => {
+                  const stats = payload?.[0]?.payload as WeekStats | undefined
+                  return active && stats ? (
+                    <WeekTooltip stats={stats} brands={brands} metric={metric} />
+                  ) : null
+                }}
+              />
+              {drawOrder.map((brand) => (
+                <Line
+                  key={brand}
+                  name={brand}
+                  dataKey={(w: WeekStats) => percentOf(w, brand, metric)}
+                  stroke={brandColor(brands, brand)}
+                  strokeOpacity={focusOpacity(focus, brand)}
+                  strokeWidth={brand === tracked ? 3.5 : 2}
+                  dot={
+                    brand === tracked
+                      ? endLabelDot(combined.length - 1, brandColor(brands, brand))
+                      : { r: 3, fill: brandColor(brands, brand), strokeWidth: 0 }
+                  }
+                  activeDot={{ r: 5, stroke: COLORS.surface, strokeWidth: 2 }}
+                  isAnimationActive={false}
+                />
+              ))}
+            </LineChart>
+          </ResponsiveContainer>
+        </>
+      )}
     </section>
   )
 }

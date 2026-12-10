@@ -50,7 +50,11 @@ export function PresenceMatrix(props: Props) {
       </div>
 
       <div className="matrix-scroll">
-        <table className="matrix">
+        <table
+          className="matrix"
+          // Fill the width, but never stretch a tile beyond ~110 px (e.g. a single week).
+          style={{ width: `min(100%, ${columns.length * 110 + 180}px)` }}
+        >
           <thead>
             <tr>
               <th rowSpan={2} scope="col" className="matrix-corner">

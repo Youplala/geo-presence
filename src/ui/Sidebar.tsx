@@ -74,7 +74,7 @@ export function Sidebar(props: Props) {
             className={issues ? 'quality-badge has-issues' : 'quality-badge'}
             onClick={props.onOpenQuality}
           >
-            {issues ? `⚠ ${issues} signalements` : '✓ Données complètes'}
+            {issues ? `⚠ ${issues} signalement${issues > 1 ? 's' : ''}` : '✓ Données complètes'}
           </button>
         </section>
       )}

@@ -6,7 +6,7 @@ const escapeRegExp = (term: string) => term.replace(/[.*+?^$(){}|[\]\\]/g, '\\$&
 
 /** Matches a term as a whole word, ignoring case: no letter or digit right before or after it. */
 const wholeWord = (term: string) =>
-  new RegExp('(?<![\\p{L}\\p{N}])' + escapeRegExp(term) + '(?![\\p{L}\\p{N}])', 'iu')
+  new RegExp(`(?<![\\p{L}\\p{N}])${escapeRegExp(term)}(?![\\p{L}\\p{N}])`, 'iu')
 
 /** True when one label of the URL's host name equals the brand name ("www.samsung.com" → Samsung). */
 const isBrandSite = (url: string, brand: Brand) => {

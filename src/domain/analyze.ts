@@ -28,10 +28,14 @@ export type Cell = {
   valid: number
   /** number of questions tracked */
   expected: number
-  /** questions without a valid response (missing, failed or empty) */
-  missingQuestions: string[]
+  /** questions without a valid response in this cell, with the cause */
+  gaps: Gap[]
   brands: Record<string, BrandStats>
 }
+
+/** Why a question has no valid response: absent from the file, failed collection, empty answer. */
+export type GapCause = 'missing' | 'failed' | 'empty'
+export type Gap = { questionId: string; cause: GapCause }
 
 export type CombinedWeek = {
   week: CalendarWeek
@@ -98,7 +102,7 @@ export function analyze(config: Config, raw: unknown, aliases: Aliases): Report 
     }
   }
 
-  // 2. One response per assistant × question × calendar week: the oldest record wins.
+  // 2. One response per assistant × question × calendar week: a valid record wins, then the oldest.
   const groups = new Map<string, Dated[]>()
   for (const r of accepted) {
     const key = [r.assistant, r.question_id, r.week.start].join('|')
@@ -106,7 +110,10 @@ export function analyze(config: Config, raw: unknown, aliases: Aliases): Report 
   }
   const responses = new Map<string, Dated>()
   for (const [key, group] of groups) {
-    const [kept, ...others] = group.sort((a, b) => a.time - b.time || a.id.localeCompare(b.id))
+    const [kept, ...others] = group.sort(
+      (a, b) =>
+        Number(isValid(b)) - Number(isValid(a)) || a.time - b.time || a.id.localeCompare(b.id),
+    )
     responses.set(key, kept)
     const duplicates = others.filter((o) => sameContent(o, kept)).map((o) => o.id)
     const conflicts = others.filter((o) => !sameContent(o, kept)).map((o) => o.id)
@@ -117,9 +124,9 @@ export function analyze(config: Config, raw: unknown, aliases: Aliases): Report 
   // 3. Valid responses only: failed collections and empty answers are reported, not counted.
   const valid = new Map<string, Dated>()
   for (const [key, r] of responses) {
-    if (r.error) quality.failed.push({ id: r.id, error: r.error })
-    else if (!r.answer?.trim()) quality.empty.push(r.id)
-    else valid.set(key, r)
+    if (isValid(r)) valid.set(key, r)
+    else if (r.error) quality.failed.push({ id: r.id, error: r.error })
+    else quality.empty.push(r.id)
   }
 
   // 4. Counts per assistant × week, then rates.
@@ -130,14 +137,18 @@ export function analyze(config: Config, raw: unknown, aliases: Aliases): Report 
   for (const assistant of config.assistants) {
     for (const week of weeks) {
       const counts = Object.fromEntries(brands.map((b) => [b.name, zero()]))
-      const missingQuestions: string[] = []
+      const gaps: Gap[] = []
       let validCount = 0
       for (const { id: questionId } of config.questions) {
         const key = [assistant, questionId, week.start].join('|')
-        if (!responses.has(key)) quality.missing.push({ assistant, week: week.label, questionId })
+        const recorded = responses.get(key)
+        if (!recorded) quality.missing.push({ assistant, week: week.label, questionId })
         const response = valid.get(key)
         if (!response) {
-          missingQuestions.push(questionId)
+          gaps.push({
+            questionId,
+            cause: !recorded ? 'missing' : recorded.error ? 'failed' : 'empty',
+          })
           continue
         }
         validCount++
@@ -154,7 +165,7 @@ export function analyze(config: Config, raw: unknown, aliases: Aliases): Report 
         week,
         valid: validCount,
         expected: config.questions.length,
-        missingQuestions,
+        gaps,
         brands: toStats(counts, validCount),
       })
     }
@@ -207,6 +218,9 @@ function toStats(counts: Record<string, Record<Metric, number>>, valid: number) 
     ]),
   )
 }
+
+/** A valid response carries an actual answer text and no collection error. */
+const isValid = (r: RawResponse) => !r.error && Boolean(r.answer?.trim())
 
 function sameContent(a: RawResponse, b: RawResponse) {
   return (

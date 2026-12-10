@@ -126,7 +126,9 @@ describe('analyze: data quality', () => {
       { assistant: 'gemini', week: 'S45 · 02/11', questionId: 'q01' },
       { assistant: 'gemini', week: 'S45 · 02/11', questionId: 'q02' },
     ])
-    expect(cell(report, 'chatgpt', '2026-11-02').missingQuestions).toEqual(['q02'])
+    expect(cell(report, 'chatgpt', '2026-11-02').gaps).toEqual([
+      { questionId: 'q02', cause: 'missing' },
+    ])
     const gemini = cell(report, 'gemini', '2026-11-02')
     expect(gemini.valid).toBe(0)
     expect(gemini.brands.Samsung.rates.presence).toBeNull()
@@ -172,5 +174,45 @@ describe('analyze: combined rate across assistants', () => {
     expect(week?.valid).toBe(3)
     expect(week?.expected).toBe(4)
     expect(week?.brands.Samsung.rates.presence).toBeCloseTo(2 / 3) // the mean of rates would be 0.5
+  })
+})
+
+describe('analyze: questions without a valid response', () => {
+  it('lists each question without a valid response with its cause', () => {
+    const report = analyze(
+      config,
+      [
+        record({ assistant: 'gemini', question_id: 'q01', answer: null, error: 'timeout' }),
+        record({ assistant: 'chatgpt', question_id: 'q01', answer: '' }),
+      ],
+      aliases,
+    )
+    expect(cell(report, 'gemini', '2026-11-02').gaps).toEqual([
+      { questionId: 'q01', cause: 'failed' },
+      { questionId: 'q02', cause: 'missing' },
+    ])
+    expect(cell(report, 'chatgpt', '2026-11-02').gaps).toEqual([
+      { questionId: 'q01', cause: 'empty' },
+      { questionId: 'q02', cause: 'missing' },
+    ])
+  })
+
+  it('keeps a valid retry over an older failed collection', () => {
+    const report = analyze(
+      config,
+      [
+        record({ id: 'retry', collected_at: '2026-11-02T10:00:00Z', answer: 'Samsung.' }),
+        record({
+          id: 'timeout',
+          collected_at: '2026-11-02T09:00:00Z',
+          answer: null,
+          error: 'timeout',
+        }),
+      ],
+      aliases,
+    )
+    expect(cell(report, 'chatgpt', '2026-11-02').brands.Samsung.counts.mention).toBe(1)
+    expect(report.quality.conflicts).toEqual([{ keptId: 'retry', ignoredIds: ['timeout'] }])
+    expect(report.quality.failed).toEqual([])
   })
 })

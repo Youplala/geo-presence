@@ -1,16 +1,16 @@
 import { useEffect, useState } from 'react'
-import { METRICS, type Metric } from './domain/analyze'
+import type { Metric } from './domain/analyze'
 import { AssistantCards } from './ui/AssistantCards'
 import { buildColumnGroups } from './ui/columns'
 import { DetailPanel } from './ui/DetailPanel'
 import { Drawer } from './ui/Drawer'
+import { EmptyState } from './ui/EmptyState'
 import { KpiBanner } from './ui/KpiBanner'
 import { PresenceMatrix } from './ui/PresenceMatrix'
 import { QualityPanel } from './ui/QualityPanel'
 import { SettingsPanel } from './ui/SettingsPanel'
 import { Sidebar } from './ui/Sidebar'
 import { TrendChart } from './ui/TrendChart'
-import { METRIC_DEFINITIONS, METRIC_LABELS } from './ui/theme'
 import { useGeoData } from './ui/useGeoData'
 import './ui/app.css'
 
@@ -87,26 +87,7 @@ export function App() {
               <AssistantCards report={report} metric={metric} focus={focus} onFocus={toggleFocus} />
             </>
           ) : (
-            <div className="empty">
-              {data.error && (
-                <p className="error" role="alert">
-                  Import impossible : {data.error}
-                </p>
-              )}
-              <h2>Où votre marque apparaît-elle dans les réponses des assistants IA ?</h2>
-              <ul className="empty-concepts">
-                {METRICS.map((m) => (
-                  <li key={m}>
-                    <strong>{METRIC_LABELS[m]}</strong>
-                    <span>{METRIC_DEFINITIONS[m]}</span>
-                  </li>
-                ))}
-              </ul>
-              <button type="button" className="primary big" onClick={data.loadSample}>
-                Charger les données d’exemple
-              </button>
-              <p className="muted">ou « Importer un fichier » dans la colonne de gauche</p>
-            </div>
+            <EmptyState data={data} />
           )}
         </main>
       </div>
@@ -123,7 +104,7 @@ export function App() {
         </Drawer>
       )}
       {panel === 'settings' && (
-        <Drawer label="Paramètres" modal onClose={() => setPanel(null)}>
+        <Drawer label="Configuration" modal onClose={() => setPanel(null)}>
           <SettingsPanel data={data} />
         </Drawer>
       )}

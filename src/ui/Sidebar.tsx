@@ -28,40 +28,43 @@ export function Sidebar(props: Props) {
 
   return (
     <aside className="sidebar">
-      <section>
-        <h2>Données</h2>
-        <label className="button">
-          <input type="file" accept=".json,application/json" onChange={onFile} hidden />
-          Importer un fichier
-        </label>
-        <button type="button" onClick={data.loadSample}>
-          Données d’exemple
-        </button>
-        {data.source && <p className="muted source">{data.source}</p>}
-      </section>
+      {data.report && (
+        <section>
+          <h2>Données</h2>
+          <p className="source" title={data.source ?? undefined}>
+            {data.source}
+          </p>
+          <label className="button">
+            <input type="file" accept=".json,application/json" onChange={onFile} hidden />
+            Importer un autre fichier
+          </label>
+        </section>
+      )}
 
-      <section>
-        <h2>Indicateur</h2>
-        <div className="segmented vertical" role="radiogroup" aria-label="Indicateur affiché">
-          {METRICS.map((m) => (
-            <label key={m} className={m === metric ? 'is-on' : undefined}>
-              <input
-                type="radio"
-                name="metric"
-                checked={m === metric}
-                onChange={() => props.onMetricChange(m)}
-              />
-              {METRIC_LABELS[m]}
-            </label>
-          ))}
-        </div>
-        <p className="muted">{METRIC_DEFINITIONS[metric]}</p>
-        {focus && (
-          <button type="button" className="focus-chip" onClick={props.onClearFocus}>
-            <BrandChip brands={brands} brand={focus} /> {focus} en avant ×
-          </button>
-        )}
-      </section>
+      {data.report && (
+        <section>
+          <h2>Indicateur</h2>
+          <div className="segmented vertical" role="radiogroup" aria-label="Indicateur affiché">
+            {METRICS.map((m) => (
+              <label key={m} className={m === metric ? 'is-on' : undefined}>
+                <input
+                  type="radio"
+                  name="metric"
+                  checked={m === metric}
+                  onChange={() => props.onMetricChange(m)}
+                />
+                {METRIC_LABELS[m]}
+              </label>
+            ))}
+          </div>
+          <p className="muted">{METRIC_DEFINITIONS[metric]}</p>
+          {focus && (
+            <button type="button" className="focus-chip" onClick={props.onClearFocus}>
+              <BrandChip brands={brands} brand={focus} /> {focus} en avant ×
+            </button>
+          )}
+        </section>
+      )}
 
       {issues !== null && (
         <section>
@@ -78,7 +81,7 @@ export function Sidebar(props: Props) {
 
       <section className="sidebar-bottom">
         <button type="button" onClick={props.onOpenSettings}>
-          ⚙ Alias et configuration
+          ⚙ Configuration
         </button>
       </section>
     </aside>

@@ -57,7 +57,7 @@ Ajouter une ligne dans `competitors` de `data/config.json` :
 { "name": "Philips" }
 ```
 
-Aucun nom de marque n'est codé en dur. La marque apparaît à la suite des autres, avec sa couleur. Ses alias se règlent dans l'interface (bouton « Alias et configuration ») ou par défaut dans `data/aliases.json`.
+Aucun nom de marque n'est codé en dur. La marque apparaît à la suite des autres, avec sa couleur. Ses alias se règlent dans l'interface (bouton « Configuration ») ou par défaut dans `data/aliases.json`.
 
 ## Ajouter un assistant
 

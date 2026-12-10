@@ -9,7 +9,7 @@ export function SettingsPanel({ data }: { data: GeoData }) {
   const brands = [config.brand.name, ...config.competitors.map((c) => c.name)]
   return (
     <div className="panel-stack">
-      <h2>Paramètres</h2>
+      <h2>Configuration</h2>
       <AliasEditor
         brands={brands}
         aliases={data.aliases}
@@ -17,7 +17,7 @@ export function SettingsPanel({ data }: { data: GeoData }) {
         onReset={data.resetAliases}
       />
       <section>
-        <h3>Configuration</h3>
+        <h3>Périmètre</h3>
         <dl className="config">
           <dt>Marque suivie</dt>
           <dd>

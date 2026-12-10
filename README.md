@@ -21,6 +21,18 @@ npm run dev
 Ouvrir http://localhost:5173, puis cliquer sur « Charger les données d'exemple ».
 On peut aussi importer son propre fichier avec le bouton « Importer un fichier », dans la colonne de gauche.
 
+### Avec un assistant de code
+
+Copiez cette consigne dans votre assistant (Claude Code, Codex, Cursor, Copilot…), à la racine du dépôt :
+
+```text
+Lis AGENTS.md et README.md. Installe les dépendances avec npm, lance les tests,
+le typage et le lint, puis démarre l'application en mode dev et donne-moi l'URL.
+Ne modifie aucun fichier. Si une étape échoue, arrête-toi et montre-moi l'erreur.
+```
+
+Les règles à suivre pour modifier le code (tests d'abord, vocabulaire, commits) sont dans `AGENTS.md`.
+
 ## Vérifications
 
 ```

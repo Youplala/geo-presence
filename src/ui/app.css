@@ -1123,3 +1123,95 @@ button:focus-visible {
     grid-template-columns: 1fr 1fr;
   }
 }
+
+/* ---- Slim sidebar (v3) ---- */
+.layout {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  min-height: 0;
+}
+
+.layout .main {
+  padding-top: 20px;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+}
+
+.sidebar section {
+  gap: 8px;
+}
+
+.sidebar .button {
+  position: relative;
+  padding: 6px 12px;
+  border: 1px solid #d0d0d0;
+  border-radius: 6px;
+  background: var(--surface);
+  text-align: center;
+  cursor: pointer;
+}
+
+.sidebar .button:hover {
+  background: #f2f2f2;
+}
+
+.sidebar .button input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.sidebar .source {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+}
+
+.segmented.vertical {
+  grid-template-columns: 1fr;
+}
+
+.segmented.vertical label {
+  text-align: left;
+  padding: 6px 10px;
+}
+
+.sidebar .focus-chip {
+  margin-left: 0;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sidebar-bottom {
+  margin-top: auto;
+  border-top: 1px solid var(--border);
+  border-bottom: 0 !important;
+}
+
+/* Coverage shown as "n/20" in grey, only when responses are missing */
+.coverage-count {
+  display: block;
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.coverage-count.is-empty {
+  visibility: hidden;
+}
+
+.coverage-legend .coverage-count {
+  display: inline;
+  font-size: 12px;
+  font-weight: 600;
+}

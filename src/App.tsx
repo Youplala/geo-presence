@@ -1,4 +1,4 @@
-import { type ChangeEvent, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { METRICS, type Metric } from './domain/analyze'
 import { AssistantCards } from './ui/AssistantCards'
 import { buildColumnGroups } from './ui/columns'
@@ -8,6 +8,7 @@ import { KpiBanner } from './ui/KpiBanner'
 import { PresenceMatrix } from './ui/PresenceMatrix'
 import { QualityPanel } from './ui/QualityPanel'
 import { SettingsPanel } from './ui/SettingsPanel'
+import { Sidebar } from './ui/Sidebar'
 import { TrendChart } from './ui/TrendChart'
 import { METRIC_DEFINITIONS, METRIC_LABELS } from './ui/theme'
 import { useGeoData } from './ui/useGeoData'
@@ -28,7 +29,6 @@ export function App() {
   // Disappears by itself if a new file no longer has the selected column.
   const selected = columns.find((c) => c.key === selectedKey) ?? null
   const questionText = Object.fromEntries(config.questions.map((q) => [q.id, q.text]))
-  const issues = report ? countIssues(report.quality) : 0
 
   // Keyboard: Escape closes the open panel; ← → move the detail to the neighbouring column.
   useEffect(() => {
@@ -50,11 +50,6 @@ export function App() {
 
   const toggleColumn = (key: string) => setSelectedKey(key === selectedKey ? null : key)
   const toggleFocus = (brand: string) => setFocus(brand === focus ? null : brand)
-  const onFile = (event: ChangeEvent<HTMLInputElement>) => {
-    const picked = event.target.files?.[0]
-    if (picked) data.importFile(picked)
-    event.target.value = '' // lets the same file be imported again
-  }
 
   return (
     <div className="app">
@@ -63,90 +58,58 @@ export function App() {
         <p className="muted">
           {config.client.name} · {config.market}
         </p>
-        <div className="header-actions">
-          {data.source && <span className="source-chip">{data.source}</span>}
-          <label className="button">
-            <input type="file" accept=".json,application/json" onChange={onFile} />
-            Importer un fichier
-          </label>
-          <button type="button" onClick={data.loadSample}>
-            Données d’exemple
-          </button>
-          {report && (
-            <button
-              type="button"
-              className={issues ? 'quality-badge has-issues' : 'quality-badge'}
-              onClick={() => setPanel('quality')}
-            >
-              {issues ? `⚠ ${issues} signalements` : '✓ Données complètes'}
-            </button>
-          )}
-          <button type="button" onClick={() => setPanel('settings')}>
-            ⚙ Paramètres
-          </button>
-        </div>
       </header>
 
-      <main className="main">
-        {report ? (
-          <>
-            <div className="toolbar">
-              <div className="segmented" role="radiogroup" aria-label="Indicateur affiché">
-                {METRICS.map((m) => (
-                  <label key={m} className={m === metric ? 'is-on' : undefined}>
-                    <input
-                      type="radio"
-                      name="metric"
-                      checked={m === metric}
-                      onChange={() => setMetric(m)}
-                    />
-                    {METRIC_LABELS[m]}
-                  </label>
-                ))}
-              </div>
-              <span className="muted">{METRIC_DEFINITIONS[metric]}</span>
-              {focus && (
-                <button type="button" className="focus-chip" onClick={() => setFocus(null)}>
-                  {focus} en avant ×
-                </button>
+      <div className="layout">
+        <Sidebar
+          data={data}
+          metric={metric}
+          onMetricChange={setMetric}
+          focus={focus}
+          onClearFocus={() => setFocus(null)}
+          onOpenQuality={() => setPanel('quality')}
+          onOpenSettings={() => setPanel('settings')}
+        />
+        <main className="main">
+          {report ? (
+            <>
+              <KpiBanner report={report} metric={metric} />
+              <PresenceMatrix
+                report={report}
+                groups={groups}
+                metric={metric}
+                selectedKey={selectedKey}
+                onSelect={toggleColumn}
+                focus={focus}
+                onFocus={toggleFocus}
+              />
+              <TrendChart report={report} metric={metric} focus={focus} onFocus={toggleFocus} />
+              <AssistantCards report={report} metric={metric} focus={focus} onFocus={toggleFocus} />
+            </>
+          ) : (
+            <div className="empty">
+              {data.error && (
+                <p className="error" role="alert">
+                  Import impossible : {data.error}
+                </p>
               )}
+              <h2>Où votre marque apparaît-elle dans les réponses des assistants IA ?</h2>
+              <ul className="empty-concepts">
+                {METRICS.map((m) => (
+                  <li key={m}>
+                    <strong>{METRIC_LABELS[m]}</strong>
+                    <span>{METRIC_DEFINITIONS[m]}</span>
+                  </li>
+                ))}
+              </ul>
+              <button type="button" className="primary big" onClick={data.loadSample}>
+                Charger les données d’exemple
+              </button>
+              <p className="muted">ou « Importer un fichier » dans la colonne de gauche</p>
             </div>
-            <KpiBanner report={report} metric={metric} />
-            <PresenceMatrix
-              report={report}
-              groups={groups}
-              metric={metric}
-              selectedKey={selectedKey}
-              onSelect={toggleColumn}
-              focus={focus}
-              onFocus={toggleFocus}
-            />
-            <TrendChart report={report} metric={metric} focus={focus} onFocus={toggleFocus} />
-            <AssistantCards report={report} metric={metric} focus={focus} onFocus={toggleFocus} />
-          </>
-        ) : (
-          <div className="empty">
-            {data.error && (
-              <p className="error" role="alert">
-                Import impossible : {data.error}
-              </p>
-            )}
-            <h2>Où votre marque apparaît-elle dans les réponses des assistants IA ?</h2>
-            <ul className="empty-concepts">
-              {METRICS.map((m) => (
-                <li key={m}>
-                  <strong>{METRIC_LABELS[m]}</strong>
-                  <span>{METRIC_DEFINITIONS[m]}</span>
-                </li>
-              ))}
-            </ul>
-            <button type="button" className="primary big" onClick={data.loadSample}>
-              Charger les données d’exemple
-            </button>
-            <p className="muted">ou « Importer un fichier » en haut à droite</p>
-          </div>
-        )}
-      </main>
+          )}
+        </main>
+      </div>
 
       {report && selected && !panel && (
         <Drawer label="Détail de la colonne" onClose={() => setSelectedKey(null)}>
@@ -170,17 +133,5 @@ export function App() {
         </Drawer>
       )}
     </div>
-  )
-}
-
-/** Number of data-quality signals: ignored duplicates and conflicts, failures, empties, missing, rejected. */
-function countIssues(q: NonNullable<ReturnType<typeof useGeoData>['report']>['quality']) {
-  return (
-    q.duplicates.reduce((n, d) => n + d.ignoredIds.length, 0) +
-    q.conflicts.reduce((n, c) => n + c.ignoredIds.length, 0) +
-    q.failed.length +
-    q.empty.length +
-    q.missing.length +
-    q.rejected.length
   )
 }

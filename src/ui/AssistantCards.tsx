@@ -3,7 +3,7 @@ import type { Metric, Report } from '../domain/analyze'
 import { AssistantBadge } from './AssistantBadge'
 import { BrandChip, BrandLegend, focusOpacity } from './BrandLegend'
 import { percentOf, RATE_AXIS, type WeekStats, WeekTick, WeekTooltip } from './charts'
-import { brandColor, COLORS, formatCoverage, formatRate, hasGaps } from './theme'
+import { brandColor, COLORS, formatCoverage, formatRate } from './theme'
 
 /** One card per assistant, same chart, same axis, same brand order and colors. */
 type Props = {
@@ -112,9 +112,7 @@ function RatesTable({ brands, weeks, metric }: Omit<CardProps, 'assistant'>) {
         {weeks.map((w) => (
           <tr key={w.week.start}>
             <th scope="row">{w.week.label}</th>
-            <td className={hasGaps(w.valid, w.expected) ? 'warn-text' : undefined}>
-              {formatCoverage(w.valid, w.expected)}
-            </td>
+            <td className="muted">{formatCoverage(w.valid, w.expected)}</td>
             {brands.map((brand) => (
               <td key={brand}>{formatRate(w.brands[brand].rates[metric])}</td>
             ))}

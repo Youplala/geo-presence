@@ -142,15 +142,15 @@ const coverageTitle = (column: Column) => {
   return `${column.week.label} : ${formatCoverage(column.valid, column.expected)} réponses valides${missing ? ` (${missing} sans réponse valide)` : ''}`
 }
 
-/** Week number and a pill with the number of questions without a valid response. */
+/** Week number, then valid / expected responses in grey, only when some are missing. */
 function WeekHeader({ column }: { column: Column }) {
   const [weekNumber] = column.week.label.split(' · ')
-  const missing = column.expected - column.valid
+  const complete = column.valid === column.expected
   return (
     <>
       <span className="week-number">{weekNumber}</span>
-      <span className={missing ? 'missing-pill' : 'missing-pill is-empty'}>
-        {missing ? `−${missing}` : ''}
+      <span className={complete ? 'coverage-count is-empty' : 'coverage-count'}>
+        {formatCoverage(column.valid, column.expected)}
       </span>
     </>
   )

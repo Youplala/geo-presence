@@ -19,7 +19,7 @@ npm run dev
 ```
 
 Ouvrir http://localhost:5173, puis cliquer sur « Charger les données d'exemple ».
-On peut aussi importer son propre fichier avec le bouton « Importer un fichier », en haut à droite.
+On peut aussi importer son propre fichier avec le bouton « Importer un fichier », dans la colonne de gauche.
 
 ## Vérifications
 
@@ -57,7 +57,7 @@ Ajouter une ligne dans `competitors` de `data/config.json` :
 { "name": "Philips" }
 ```
 
-Aucun nom de marque n'est codé en dur. La marque apparaît à la suite des autres, avec sa couleur. Ses alias se règlent dans l'interface (bouton « Paramètres ») ou par défaut dans `data/aliases.json`.
+Aucun nom de marque n'est codé en dur. La marque apparaît à la suite des autres, avec sa couleur. Ses alias se règlent dans l'interface (bouton « Alias et configuration ») ou par défaut dans `data/aliases.json`.
 
 ## Ajouter un assistant
 

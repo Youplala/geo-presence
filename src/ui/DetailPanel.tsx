@@ -19,7 +19,6 @@ import {
   formatCoverage,
   formatRate,
   GAP_CAUSE_LABELS,
-  hasGaps,
   METRIC_LABELS,
   toPercent,
 } from './theme'
@@ -46,9 +45,6 @@ export function DetailPanel({ report, column, metric, questionText }: Props) {
         </h2>
       </header>
       <p className="muted coverage-line">
-        {hasGaps(column.valid, column.expected) && (
-          <span className="missing-pill">−{column.expected - column.valid}</span>
-        )}
         {formatCoverage(column.valid, column.expected)} réponses valides
       </p>
 

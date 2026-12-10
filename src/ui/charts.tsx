@@ -34,8 +34,8 @@ export const RATE_AXIS = {
 }
 
 /**
- * X-axis tick for a week: its label, then an amber "−n" pill when n questions
- * have no valid response (same pill as in the matrix).
+ * X-axis tick for a week: its label, then valid / expected responses in grey,
+ * only when some are missing (same rule as the matrix).
  */
 export function WeekTick(props: {
   x: unknown
@@ -56,13 +56,9 @@ export function WeekTick(props: {
         </text>
       )}
       {gaps && (
-        <g transform={`translate(0,${showLabel ? 20 : -20})`}>
-          <title>{`${formatCoverage(stats.valid, stats.expected)} réponses valides`}</title>
-          <rect x={-13} width={26} height={15} rx={7.5} fill={COLORS.warning} />
-          <text y={11} textAnchor="middle" fontSize={10} fontWeight={700} fill="#3d2a00">
-            {`−${stats.expected - stats.valid}`}
-          </text>
-        </g>
+        <text y={showLabel ? 30 : -6} textAnchor="middle" fontSize={11} fill={COLORS.textSecondary}>
+          {formatCoverage(stats.valid, stats.expected)}
+        </text>
       )}
     </g>
   )
@@ -75,7 +71,7 @@ export function WeekTooltip(props: { stats: WeekStats; brands: string[]; metric:
     <div className="tooltip">
       <p className="tooltip-head">
         <strong>{stats.week.label}</strong>
-        <span className={hasGaps(stats.valid, stats.expected) ? 'warn-text' : 'muted'}>
+        <span className="muted">
           {formatCoverage(stats.valid, stats.expected)} réponses valides
         </span>
       </p>

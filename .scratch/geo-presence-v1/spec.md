@@ -42,7 +42,7 @@ Une application web, sans serveur, qui importe le fichier de réponses, détecte
 20. En tant que consultant, je veux le taux de présence de chaque marque par assistant et par semaine calendaire, afin de suivre l'évolution sur chaque assistant.
 21. En tant que consultant, je veux choisir l'indicateur affiché (présence, mention, citation), afin d'analyser chaque composante séparément.
 22. En tant que consultant, je veux que chaque taux soit calculé sur les seules réponses valides, et que le nombre de réponses valides sur le nombre attendu soit toujours affiché (« 14/20 »), afin de juger la fiabilité de chaque chiffre.
-23. En tant que consultant, je veux qu'une semaine incomplète soit signalée visuellement de la même façon partout, afin de ne pas la comparer naïvement aux semaines complètes.
+23. En tant que consultant, je veux voir, pour chaque assistant et chaque semaine, les questions sans réponse valide et leur cause (absente, échec, vide), afin de savoir sur quelles questions chaque taux est calculé.
 24. En tant que consultant, je veux un taux combiné sur tous les assistants par semaine, calculé sur le total des réponses valides, afin d'avoir une vue d'ensemble qui ne soit pas faussée par un assistant incomplet.
 25. En tant que consultant, je veux que les semaines soient découpées du lundi au dimanche en heure de Paris, afin qu'une réponse collectée dimanche à minuit passé, heure de Paris, tombe dans la bonne semaine.
 26. En tant que consultant, je veux qu'une cellule sans aucune réponse valide affiche « — » et non 0 %, afin de ne pas confondre absence de données et absence de la marque.
@@ -143,3 +143,11 @@ Une application web, sans serveur, qui importe le fichier de réponses, détecte
 - Limite de la collecte : un seul passage par question et par semaine, donc au plus 20 réponses par cellule ; un écart de 10 à 20 points d'une semaine à l'autre peut n'être que du bruit. À écrire dans la note.
 - Correspondance avec le vocabulaire du marché, pour la note : taux de mention ≈ « Visibility » chez Peec ; taux de citation ≈ « Citation Coverage » chez Profound. Les outils du marché n'ont pas tous le même dénominateur : leurs scores ne sont pas comparables entre eux.
 - Livrables à produire : README (lancement en moins de cinq minutes), note d'une page, journal de cinq interventions au plus sur l'agent, en français.
+
+## Révisions après prototypes (décisions Q35 à Q40)
+
+- **Calcul** : chaque assistant est calculé sur toutes ses réponses valides (ex. ChatGPT sur 20, Gemini sur 14 en S48). Pas de base commune, pas de seuil, pas de hachures : chaque cellule affiche n/20 et ses questions sans réponse valide avec leur cause. Une phrase signale les semaines où les assistants ne sont pas calculés sur les mêmes questions.
+- **Conflit** : un enregistrement valide l'emporte sur un échec (nouvelle tentative), puis le plus ancien.
+- **Interface finale** (composition validée) : structure de la variante « Matrice d'analyse » (en-tête, barre latérale gauche : import, indicateur, alias, configuration, qualité) ; matrice cliquable marques × (assistant × semaine) avec un groupe « Tous assistants » ; panneau de droite au clic (mention et citation par marque, tableau, questions sans réponse valide) ; section « Évolution » avec les courbes du taux combiné (variante « Rapport éditorial ») ; section « Par assistant » avec trois cartes en barres sur le même axe 0–100 % (variante « Tableau de bord »). Les prototypes sont archivés sur la branche `prototype/ui-variants`.
+- **Affichage des réponses avec mentions surlignées** : hors périmètre (le brief range le détail par question dans la note) ; décrit dans la note comme évolution.
+- **Fichiers d'exemple** pour tester l'import : `data/samples/`, résultats attendus vérifiés par des tests.

@@ -18,7 +18,7 @@ _À éviter_ : réponse réussie
 Deux enregistrements d'une même réponse (même assistant, même question, même semaine calendaire) au contenu identique. Un seul compte ; le doublon est signalé.
 
 **Conflit** (`conflict`) :
-Deux enregistrements d'une même réponse (même assistant, même question, même semaine calendaire) au contenu différent. Seul le plus ancien compte ; le conflit est signalé.
+Deux enregistrements d'une même réponse (même assistant, même question, même semaine calendaire) au contenu différent. Un enregistrement valide l'emporte sur un échec (nouvelle tentative réussie), puis le plus ancien ; le conflit est signalé.
 
 **Semaine calendaire** (`calendar week`) :
 Du lundi au dimanche, heure de Paris. Une réponse appartient à la semaine de sa collecte, heure de Paris.
@@ -52,9 +52,9 @@ _À éviter_ : visibilité, score, part de voix
 Taux calculé sur tous les assistants ensemble pour une semaine calendaire : total des réponses avec présence (ou mention, ou citation) ÷ total des réponses valides. Ce n'est pas la moyenne des taux par assistant.
 _À éviter_ : moyenne, score global
 
-**Semaine incomplète** (`incomplete week`) :
-Pour un assistant, semaine calendaire comptant moins de réponses valides que de questions suivies. Ses taux sont affichés, jamais extrapolés, et signalés comme moins comparables.
-_À éviter_ : semaine partielle, données manquantes
+**Question sans réponse valide** (`gap`) :
+Pour un assistant et une semaine calendaire, question suivie qui n'a pas de réponse valide, avec sa cause : absente du fichier, collecte en échec ou réponse vide. Chaque assistant reste calculé sur toutes ses réponses valides ; les questions sans réponse valide sont signalées, jamais comptées comme une absence de la marque.
+_À éviter_ : semaine incomplète, donnée manquante
 
 **Taux de mention** (`mention rate`) :
 Même calcul que le taux de présence, en ne retenant que les mentions.

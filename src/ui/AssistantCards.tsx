@@ -1,18 +1,25 @@
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import type { Metric, Report } from '../domain/analyze'
 import { AssistantBadge } from './AssistantBadge'
-import { BrandChip, BrandLegend } from './BrandLegend'
+import { BrandChip, BrandLegend, focusOpacity } from './BrandLegend'
 import { percentOf, RATE_AXIS, type WeekStats, WeekTick, WeekTooltip } from './charts'
 import { brandColor, COLORS, formatCoverage, formatRate, hasGaps } from './theme'
 
 /** One card per assistant, same chart, same axis, same brand order and colors. */
-export function AssistantCards({ report, metric }: { report: Report; metric: Metric }) {
+type Props = {
+  report: Report
+  metric: Metric
+  focus: string | null
+  onFocus: (brand: string) => void
+}
+
+export function AssistantCards({ report, metric, focus, onFocus }: Props) {
   return (
     <section className="section">
       <h2>
         Par assistant <span className="h-sub">· même échelle 0–100 %</span>
       </h2>
-      <BrandLegend brands={report.brands} />
+      <BrandLegend brands={report.brands} focus={focus} onFocus={onFocus} />
       <div className="cards">
         {report.assistants.map((assistant) => (
           <AssistantCard
@@ -21,6 +28,7 @@ export function AssistantCards({ report, metric }: { report: Report; metric: Met
             weeks={report.cells.filter((c) => c.assistant === assistant)}
             assistant={assistant}
             metric={metric}
+            focus={focus}
           />
         ))}
       </div>
@@ -28,9 +36,15 @@ export function AssistantCards({ report, metric }: { report: Report; metric: Met
   )
 }
 
-type CardProps = { brands: string[]; weeks: WeekStats[]; assistant: string; metric: Metric }
+type CardProps = {
+  brands: string[]
+  weeks: WeekStats[]
+  assistant: string
+  metric: Metric
+  focus?: string | null
+}
 
-function AssistantCard({ brands, weeks, assistant, metric }: CardProps) {
+function AssistantCard({ brands, weeks, assistant, metric, focus }: CardProps) {
   return (
     <article className="card">
       <h3>
@@ -64,6 +78,7 @@ function AssistantCard({ brands, weeks, assistant, metric }: CardProps) {
               name={brand}
               dataKey={(w: WeekStats) => percentOf(w, brand, metric)}
               fill={brandColor(brands, brand)}
+              fillOpacity={focusOpacity(focus, brand)}
               maxBarSize={16}
               radius={[4, 4, 0, 0]}
               isAnimationActive={false}

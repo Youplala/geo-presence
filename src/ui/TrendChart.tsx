@@ -8,7 +8,7 @@ import {
   YAxis,
 } from 'recharts'
 import type { Metric, Report } from '../domain/analyze'
-import { BrandLegend } from './BrandLegend'
+import { BrandLegend, focusOpacity } from './BrandLegend'
 import { percentOf, RATE_AXIS, type WeekStats, WeekTick, WeekTooltip } from './charts'
 import { brandColor, COLORS, formatRate, METRIC_LABELS } from './theme'
 
@@ -16,11 +16,19 @@ import { brandColor, COLORS, formatRate, METRIC_LABELS } from './theme'
 const X_PADDING = { left: 32, right: 32 }
 
 /** Combined rate of the selected metric, week by week: one line per brand. */
-export function TrendChart({ report, metric }: { report: Report; metric: Metric }) {
+type Props = {
+  report: Report
+  metric: Metric
+  focus: string | null
+  onFocus: (brand: string) => void
+}
+
+export function TrendChart({ report, metric, focus, onFocus }: Props) {
   const { brands, combined } = report
   const tracked = brands[0]
-  // Competitors first, so that the tracked brand is drawn on top.
-  const drawOrder = [...brands.slice(1), tracked]
+  // Competitors first, so that the tracked (or highlighted) brand is drawn on top.
+  const top = focus ?? tracked
+  const drawOrder = [...brands.filter((b) => b !== top), top]
 
   return (
     <section className="section">
@@ -28,7 +36,7 @@ export function TrendChart({ report, metric }: { report: Report; metric: Metric 
         Évolution{' '}
         <span className="h-sub">· taux combiné de {METRIC_LABELS[metric].toLowerCase()}</span>
       </h2>
-      <BrandLegend brands={brands} />
+      <BrandLegend brands={brands} focus={focus} onFocus={onFocus} />
       <ResponsiveContainer width="100%" height={320}>
         <LineChart data={combined} margin={{ top: 24, right: 56, bottom: 0, left: 0 }}>
           <CartesianGrid vertical={false} stroke={COLORS.grid} />
@@ -76,6 +84,7 @@ export function TrendChart({ report, metric }: { report: Report; metric: Metric 
               name={brand}
               dataKey={(w: WeekStats) => percentOf(w, brand, metric)}
               stroke={brandColor(brands, brand)}
+              strokeOpacity={focusOpacity(focus, brand)}
               strokeWidth={brand === tracked ? 3.5 : 2}
               dot={
                 brand === tracked

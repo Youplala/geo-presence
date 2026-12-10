@@ -12,10 +12,13 @@ type Props = {
   metric: Metric
   selectedKey: string | null
   onSelect: (key: string) => void
+  focus: string | null
+  onFocus: (brand: string) => void
 }
 
 /** Heatmap: one row per brand, one column per assistant × week. A click opens the detail. */
-export function PresenceMatrix({ report, groups, metric, selectedKey, onSelect }: Props) {
+export function PresenceMatrix(props: Props) {
+  const { report, groups, metric, selectedKey, onSelect, focus, onFocus } = props
   // Keep the selected column visible when the detail panel narrows the matrix.
   useEffect(() => {
     if (!selectedKey) return
@@ -36,7 +39,14 @@ export function PresenceMatrix({ report, groups, metric, selectedKey, onSelect }
       <h2>Taux de {metricName} par marque, assistant et semaine</h2>
       <div className="section-sub">
         <RampLegend />
-        <span className="muted">Cliquez une colonne pour le détail</span>
+        {metric === 'presence' && (
+          <span className="muted cite-legend">
+            <span className="cite-swatch" aria-hidden="true" /> part citée en source
+          </span>
+        )}
+        <span className="muted">
+          Clic sur une colonne : détail · sur une marque : mise en avant
+        </span>
       </div>
 
       <div className="matrix-scroll">
@@ -84,9 +94,24 @@ export function PresenceMatrix({ report, groups, metric, selectedKey, onSelect }
           </thead>
           <tbody>
             {report.brands.map((brand) => (
-              <tr key={brand} className={brand === tracked ? 'is-tracked' : undefined}>
+              <tr
+                key={brand}
+                className={
+                  [brand === tracked && 'is-tracked', focus && focus !== brand && 'is-dimmed']
+                    .filter(Boolean)
+                    .join(' ') || undefined
+                }
+              >
                 <th scope="row">
-                  <BrandChip brands={report.brands} brand={brand} /> {brand}
+                  <button
+                    type="button"
+                    className="row-head"
+                    aria-pressed={focus === brand}
+                    title="Mettre en avant cette marque"
+                    onClick={() => onFocus(brand)}
+                  >
+                    <BrandChip brands={report.brands} brand={brand} /> {brand}
+                  </button>
                 </th>
                 {columns.map(({ column, gapBefore }) => [
                   gapBefore && <td key={`gap-${column.key}`} className="group-gap" />,
@@ -157,6 +182,13 @@ function RateCell(props: {
         onClick={() => props.onSelect(column.key)}
       >
         {formatRate(rate)}
+        {metric === 'presence' && stats.rates.citation !== null && stats.rates.citation > 0 && (
+          <span
+            className="cite-bar"
+            style={{ width: `${Math.round(stats.rates.citation * 100)}%` }}
+            aria-hidden="true"
+          />
+        )}
       </button>
     </td>
   )

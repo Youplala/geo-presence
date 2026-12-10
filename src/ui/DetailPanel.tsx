@@ -29,13 +29,12 @@ type Props = {
   column: Column
   metric: Metric
   questionText: Record<string, string>
-  onClose: () => void
 }
 
 /** Right-hand panel for the clicked column: mention vs citation, exact values, missing answers. */
-export function DetailPanel({ report, column, metric, questionText, onClose }: Props) {
+export function DetailPanel({ report, column, metric, questionText }: Props) {
   return (
-    <aside className="detail" aria-label="Détail de la colonne">
+    <div className="detail">
       <header className="detail-head">
         <h2>
           {column.assistant === ALL_ASSISTANTS ? (
@@ -45,9 +44,6 @@ export function DetailPanel({ report, column, metric, questionText, onClose }: P
           )}{' '}
           · {column.week.label}
         </h2>
-        <button type="button" className="close" onClick={onClose} aria-label="Fermer le détail">
-          ×
-        </button>
       </header>
       <p className="muted coverage-line">
         {hasGaps(column.valid, column.expected) && (
@@ -64,7 +60,7 @@ export function DetailPanel({ report, column, metric, questionText, onClose }: P
 
       <h3>Questions sans réponse valide</h3>
       <GapList column={column} questionText={questionText} />
-    </aside>
+    </div>
   )
 }
 

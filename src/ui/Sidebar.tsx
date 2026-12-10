@@ -64,12 +64,10 @@ export function Sidebar({ data, metric, onMetricChange }: Props) {
         <p className="muted">{METRIC_DEFINITIONS[metric]}</p>
       </section>
 
-      {/* The key resets the form fields whenever the saved aliases change (apply or reset). */}
       <AliasEditor
-        key={JSON.stringify(data.aliases)}
         brands={brands}
         aliases={data.aliases}
-        onApply={data.setAliases}
+        onChange={data.setAliases}
         onReset={data.resetAliases}
       />
 

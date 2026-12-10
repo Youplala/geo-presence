@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { loadAliases } from './aliases'
+import { addAlias, loadAliases } from './aliases'
 
 const defaults = { Samsung: ['Neo QLED'], Sony: ['Bravia'] }
 
@@ -21,5 +21,16 @@ describe('loadAliases', () => {
   it('uses the default of a brand missing from the stored value', () => {
     const stored = JSON.stringify({ Samsung: ['Galaxy'] })
     expect(loadAliases(stored, defaults)).toEqual({ Samsung: ['Galaxy'], Sony: ['Bravia'] })
+  })
+})
+
+describe('addAlias', () => {
+  it('adds a trimmed alias', () => {
+    expect(addAlias(['Neo QLED'], '  The Frame ')).toEqual(['Neo QLED', 'The Frame'])
+  })
+
+  it('ignores an empty value and a duplicate, whatever its case', () => {
+    expect(addAlias(['Neo QLED'], '   ')).toEqual(['Neo QLED'])
+    expect(addAlias(['Neo QLED'], 'neo qled')).toEqual(['Neo QLED'])
   })
 })

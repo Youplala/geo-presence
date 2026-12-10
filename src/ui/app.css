@@ -204,18 +204,70 @@ details summary {
   gap: 8px;
 }
 
-.aliases label {
+.alias-brand {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 4px;
+}
+
+.alias-brand-name {
   font-weight: 500;
 }
 
-.aliases input {
-  font: inherit;
-  padding: 5px 8px;
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
   border: 1px solid #d0d0d0;
   border-radius: 6px;
+  background: var(--surface);
+}
+
+.pills:focus-within {
+  border-color: var(--accent);
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px 4px 2px 8px;
+  border-radius: 999px;
+  background: #eef0f3;
+  font-size: 13px;
+}
+
+.pill button {
+  border: none;
+  background: none;
+  padding: 0 4px;
+  font-size: 15px;
+  line-height: 1;
+  color: var(--text-secondary, #666);
+  cursor: pointer;
+}
+
+.pill button:hover {
+  color: var(--text, #191919);
+}
+
+.pill-input {
+  flex: 1;
+  min-width: 90px;
+}
+
+.pill-input input {
+  width: 100%;
+  font: inherit;
+  font-size: 13px;
+  padding: 3px 4px;
+  border: none;
+  outline: none;
+  background: transparent;
 }
 
 .segmented {
@@ -393,14 +445,13 @@ details summary {
 
 .matrix {
   border-collapse: separate;
-  border-spacing: 0;
+  border-spacing: 3px;
   font-variant-numeric: tabular-nums;
 }
 
 .matrix th,
 .matrix td {
   padding: 0;
-  border-bottom: 2px solid var(--surface);
   text-align: center;
 }
 
@@ -445,8 +496,37 @@ details summary {
   font-size: 12px;
 }
 
+/* Cells look like raised tiles: they are buttons that open the detail panel. */
 .matrix td {
   background: #f1f1f1;
+  border-radius: 5px;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.35),
+    inset 0 -3px 0 rgb(0 0 0 / 0.18),
+    0 1px 2px rgb(0 0 0 / 0.12);
+  transition:
+    transform 0.08s ease,
+    box-shadow 0.08s ease;
+}
+
+.matrix td:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.35),
+    inset 0 -3px 0 rgb(0 0 0 / 0.22),
+    0 3px 6px rgb(0 0 0 / 0.18);
+}
+
+.matrix td:active {
+  transform: translateY(1px);
+  box-shadow: inset 0 2px 3px rgb(0 0 0 / 0.25);
+}
+
+.matrix tbody tr.is-tracked td {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.35),
+    inset 0 -4px 0 rgb(0 0 0 / 0.35),
+    0 1px 3px rgb(0 0 0 / 0.18);
 }
 
 .matrix .rate {
@@ -470,9 +550,8 @@ details summary {
 }
 
 .matrix td.is-selected {
-  box-shadow:
-    inset 2px 0 0 var(--text),
-    inset -2px 0 0 var(--text);
+  outline: 2px solid var(--text);
+  outline-offset: 1px;
 }
 
 /* Tables of exact values */

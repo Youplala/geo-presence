@@ -25,3 +25,10 @@ export function loadAliases(stored: string | null, defaults: Aliases): Aliases {
     }),
   )
 }
+
+/** Adds an alias typed by the user: trimmed, ignored when empty or already present (any case). */
+export function addAlias(aliases: string[], value: string): string[] {
+  const alias = value.trim()
+  if (!alias || aliases.some((a) => a.toLowerCase() === alias.toLowerCase())) return aliases
+  return [...aliases, alias]
+}

@@ -1,34 +1,33 @@
 # Journal : cinq interventions sur l'agent
 
-Outils : Claude Code (modèle Opus), avec des sous-agents Sonnet pour la recherche et la rédaction, et des sous-agents Opus pour les prototypes d'interface.
-J'ai relu ces entrées et choisi les cinq interventions qui m'ont paru les plus instructives.
+Agent utilisé : Claude Code (Opus), avec des sous-agents Sonnet et Opus. Pour chaque intervention : ce que l'agent a produit, ce qui n'allait pas, ce que j'ai fait.
 
-## 1. Détection : un test qui passait trop tôt
+## 1. La détection
 
-- **L'agent a produit** : le test « algorithme ne compte pas pour LG », puis une première détection naïve.
-- **Ce qui n'allait pas** : le test passait dès le départ, parce que la version naïve était sensible à la casse. Le piège n'est apparu qu'en rendant la détection insensible à la casse pour « SAMSUNG ».
-- **Ce que j'ai fait** : correspondance en mot entier avec des bornes Unicode. J'exige de voir chaque test échouer avant d'écrire le code.
+- **Ce qu'il a produit** : un test « "algorithme" ne compte pas pour LG » et une première détection.
+- **Ce qui n'allait pas** : le test passait d'emblée, car la détection naïve était sensible à la casse. Le piège n'est apparu qu'en gérant « SAMSUNG ».
+- **Ce que j'ai fait** : détection en mot entier, insensible à la casse. Désormais, chaque test doit échouer avant d'écrire le code.
 
-## 2. Semaine incomplète
+## 2. Le dénominateur
 
-- **L'agent a produit** : une règle qui hachurait toute semaine sous 20/20, puis une « base commune » entre assistants.
-- **Ce qui n'allait pas** : un seul timeout donne 19/20, donc presque tout était hachuré. La base commune jetait des données valides.
-- **Ce que j'ai fait** : j'ai refusé les deux. Chaque assistant est calculé sur toutes ses réponses valides, et les trous sont affichés avec leur cause.
+- **Ce qu'il a produit** : d'abord des hachures sur toute semaine sous 20/20, puis une « base commune » de questions entre assistants.
+- **Ce qui n'allait pas** : un seul timeout hachurait presque tout ; la base commune jetait des réponses valides.
+- **Ce que j'ai fait** : chaque assistant est calculé sur toutes ses réponses valides, et l'écran affiche simplement « 14/20 » quand il en manque.
 
-## 3. Avertissement « pas les mêmes questions »
+## 3. La qualité des données
 
-- **L'agent a produit** : dans l'interface, une comparaison du nombre de réponses valides entre assistants.
-- **Ce qui n'allait pas** : S47 a 19/20 partout, mais pas sur les mêmes questions. L'avertissement ne s'affichait pas.
-- **Ce que j'ai fait** : la règle est déplacée dans le domaine et testée question par question.
+- **Ce qu'il a produit** : un panneau qui listait des identifiants (« r-0243 (doublon de r-0155) »).
+- **Ce qui n'allait pas** : illisible pour un consultant, et rien ne disait ce que chaque problème change aux chiffres.
+- **Ce que j'ai fait** : un parcours en trois chiffres (242 lus → 234 distincts → 229 valides sur 240), puis chaque problème avec son effet en une phrase et des lignes lisibles (« Perplexity · S48 · q12 : timeout »).
 
-## 4. Conflit entre enregistrements
+## 4. Les conflits
 
-- **L'agent a produit** : la règle « garder le plus ancien ».
-- **Ce qui n'allait pas** : elle aurait gardé un timeout plutôt qu'une nouvelle tentative réussie.
-- **Ce que j'ai fait** : règle corrigée en « un enregistrement valide l'emporte, puis le plus ancien », avec un test et un fichier d'exemple (`2-cas-limites.json`).
+- **Ce qu'il a produit** : une règle pour le cas où le fichier contient deux réponses différentes pour le même assistant, la même question et la même semaine : « garder la plus ancienne ».
+- **Ce qui n'allait pas** : si la collecte échoue (timeout) puis réussit à la seconde tentative, la plus ancienne est l'échec. La règle aurait jeté la vraie réponse et gardé le timeout.
+- **Ce que j'ai fait** : une réponse valide l'emporte toujours sur un échec ; entre deux réponses valides, on garde la plus ancienne. Le cas est testé et figure dans `data/samples/2-cas-limites.json`.
 
-## 5. Interface
+## 5. L'interface
 
-- **L'agent a produit** : trois prototypes très différents, générés en parallèle (branche `prototype/ui-variants`), puis une interface recomposée à partir d'eux.
-- **Ce qui n'allait pas** : à la réécriture, l'agent a perdu le relief des tuiles de la matrice et laissé un défilement horizontal.
-- **Ce que j'ai fait** : tests d'interaction dans un navigateur. Ils ont aussi montré que les alias d'un nouveau concurrent étaient perdus au rechargement. C'est corrigé et testé.
+- **Ce qu'il a produit** : trois prototypes très différents en parallèle (branche `prototype/ui-variants`), puis une interface recomposée.
+- **Ce qui n'allait pas** : relief des tuiles perdu, barre latérale retirée alors que je la voulais, textes trop longs, et un bug révélé en testant dans le navigateur : les alias d'un nouveau concurrent disparaissaient au rechargement.
+- **Ce que j'ai fait** : relu chaque écran dans un navigateur, fait revenir une barre latérale simplifiée, réduit le texte au profit du visuel, et corrigé le bug avec un test.

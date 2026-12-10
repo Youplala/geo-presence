@@ -1,43 +1,49 @@
 # Note : suivi de présence GEO
 
-Agents utilisés : Claude Code (modèle Opus), avec des sous-agents Sonnet et Opus (détail dans JOURNAL.md).
+Livré : import du fichier, détection mention / citation, vue du taux de présence par assistant et par semaine face aux concurrents, tests de la détection.
 
 ## Découpage
 
-Trois couches. Le domaine (`src/domain`) est pur et testé : lecture, détection, semaines, calculs, via deux points d'entrée, `detect` et `analyze`. L'interface (`src/ui`) ne fait qu'afficher. Les données et la configuration sont dans `data/`.
+J'ai découpé le problème en quatre étapes, des risques vers l'affichage :
+
+1. **Fixer les règles métier avant le code** : qu'est-ce qu'une mention, une citation, une réponse valide, une semaine ? Les réponses sont dans `GLOSSARY.md` et la spec.
+2. **Coder ces règles dans un domaine pur** (`src/domain/`), sans interface, en écrivant chaque test avant le code. C'est là que sont les pièges : casse, alias, fuseau horaire, données manquantes.
+3. **Construire l'affichage** (`src/ui/`) à partir de trois prototypes très différents, puis garder le meilleur de chacun. L'interface ne calcule rien : elle affiche le rapport du domaine.
+4. **Vérifier dans un navigateur** avec les données fournies et des fichiers d'exemple (`data/samples/`).
+
+Ce découpage permet de changer l'interface sans toucher aux calculs, et de tester les calculs sans l'interface.
 
 ## Choix
 
-- Mention : nom de la marque ou alias, en mot entier, sans tenir compte de la casse (« algorithme » ne compte pas pour LG).
-- Citation : une source dont le domaine est celui de la marque. Le titre est ignoré.
-- Présence : mention ou citation, comptée une fois par réponse.
-- Dénominateur : les réponses valides de chaque assistant. Les trous sont affichés avec leur cause, jamais comptés comme une absence.
-- Doublon : compté une fois. Conflit : un enregistrement valide l'emporte, puis le plus ancien. Les deux sont signalés.
-- Semaine : du lundi au dimanche, heure de Paris. Taux combiné : somme des présences ÷ somme des réponses valides.
-- Stack : TypeScript, React, Recharts, sans backend.
+- **Mention** : la marque ou un alias (Bravia → Sony), en mot entier, sans tenir compte de la casse.
+- **Citation** : une source sur le site de la marque.
+- **Présence** : mention ou citation. Ce n'est pas une recommandation.
+- **Taux** : calculé sur les réponses valides de chaque assistant. Une réponse manquante ou en échec n'est jamais comptée comme une absence de la marque ; elle est affichée (« 14/20 »).
+- **Semaine** : du lundi au dimanche, heure de Paris.
+- **Stack** : TypeScript, React, Recharts, sans serveur.
 
 ## Ce que j'ai vérifié
 
-- Tests écrits avant le code pour les règles métier (46 tests au total).
-- Test d'intégration sur le vrai fichier : 242 enregistrements, 8 doublons, 4 timeouts, 1 réponse vide, 6 réponses manquantes.
-- Cinq fichiers d'exemple dans `data/samples/`, avec résultats attendus testés.
-- Tests manuels dans un navigateur.
+- 48 tests, écrits avant le code, dont la détection testée seule.
+- Fichier fourni : 242 enregistrements, 8 doublons, 4 échecs, 1 réponse vide, 6 manquantes, soit 229 réponses valides sur 240.
+- Cinq fichiers d'exemple et un parcours complet dans un navigateur.
 
 ## Ce que j'ai écarté
 
-Backend et Postgres ; sentiment et position ; détail par question ; logos de marques ; base commune entre assistants (elle jetait des données valides) ; analyse des sources.
+Serveur et base de données, sentiment, position dans la réponse, analyse des sources.
 
-## Hors périmètre
+## Hors périmètre du code
 
-- Plusieurs clients : authentification ; identifiant client tiré de la session côté serveur, jamais du navigateur ; filtrage systématique par client ; row-level security dans Postgres ; aucune donnée d'un autre client envoyée au navigateur. Le localStorage ne stocke qu'une préférence d'affichage.
-- Création de projet : un écran qui écrit la configuration (marque, concurrents, assistants, questions), validée côté serveur.
-- Détail par question : afficher les réponses de la colonne cliquée, avec les mentions surlignées. `detect` renverrait les positions.
+- **Plusieurs clients** : authentification, identifiant client lu côté serveur, chaque requête filtrée par client (row-level security). Le navigateur ne reçoit jamais les données d'un autre client.
+- **Création de projet** : un écran qui écrit la configuration (marque, concurrents, assistants, questions). Aujourd'hui : `data/config.json`.
+- **Détail par question** : au clic sur une colonne, afficher les réponses avec les mentions surlignées.
 
-## Limites
+## Ce que je ferais ensuite
 
-- Un seul passage par question et par semaine : au plus 20 réponses par cellule. Un écart de 10 à 20 points peut être de la variance.
-- Vocabulaire du marché : le taux de mention ressemble à la « Visibility » de Peec, le taux de citation à la « Citation Coverage » de Profound. Les dénominateurs diffèrent selon les outils : les scores ne sont pas comparables.
+- Plusieurs collectes par semaine : à 20 réponses par cellule, un écart de 10 points peut n'être que du bruit.
+- Import tolérant : écarter une ligne mal formée au lieu de refuser tout le fichier.
+- Analyse des sites cités.
 
-## Ensuite
+## Agents utilisés
 
-Analyse des sources par domaine (avec l'avertissement : co-occurrence n'est pas contenu), plusieurs passages par semaine, domaines de citation éditables, persistance côté serveur, sentiment.
+Claude Code (Opus), avec des sous-agents Sonnet et Opus. Détail dans `JOURNAL.md`.

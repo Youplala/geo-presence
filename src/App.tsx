@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { METRICS, type Metric } from './domain/analyze'
 import { AssistantCards } from './ui/AssistantCards'
 import { buildColumnGroups } from './ui/columns'
@@ -20,6 +20,15 @@ export function App() {
   // Disappears by itself if a new file no longer has the selected column.
   const selected = groups.flatMap((g) => g.columns).find((c) => c.key === selectedKey) ?? null
   const questionText = Object.fromEntries(config.questions.map((q) => [q.id, q.text]))
+  // Escape closes the detail panel.
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setSelectedKey(null)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [])
+
   const toggleColumn = (key: string) => setSelectedKey(key === selectedKey ? null : key)
 
   return (
@@ -31,7 +40,9 @@ export function App() {
         </p>
         {report && (
           <p className="header-stats">
-            <span>{report.weeks.length} semaines</span>
+            <span>
+              {report.weeks.length} semaine{report.weeks.length > 1 ? 's' : ''}
+            </span>
             <span>{report.assistants.length} assistants</span>
             <span>{report.brands.length} marques</span>
             <span>{report.quality.records} enregistrements</span>
@@ -55,6 +66,11 @@ export function App() {
             </>
           ) : (
             <div className="empty">
+              {data.error && (
+                <p className="error" role="alert">
+                  Import impossible : {data.error}
+                </p>
+              )}
               <h2>Où votre marque apparaît-elle dans les réponses des assistants IA ?</h2>
               <ul className="empty-concepts">
                 {METRICS.map((m) => (

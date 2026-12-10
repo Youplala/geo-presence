@@ -18,6 +18,15 @@ describe('loadAliases', () => {
     expect(loadAliases(JSON.stringify({ Samsung: 'Galaxy' }), defaults)).toEqual(defaults)
   })
 
+  it('keeps the stored aliases of a brand that has no default (new competitor)', () => {
+    const stored = JSON.stringify({ Samsung: ['Galaxy'], Hisense: ['ULED'] })
+    expect(loadAliases(stored, defaults)).toEqual({
+      Samsung: ['Galaxy'],
+      Sony: ['Bravia'],
+      Hisense: ['ULED'],
+    })
+  })
+
   it('uses the default of a brand missing from the stored value', () => {
     const stored = JSON.stringify({ Samsung: ['Galaxy'] })
     expect(loadAliases(stored, defaults)).toEqual({ Samsung: ['Galaxy'], Sony: ['Bravia'] })

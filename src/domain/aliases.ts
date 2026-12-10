@@ -18,12 +18,8 @@ export function loadAliases(stored: string | null, defaults: Aliases): Aliases {
   if (typeof parsed !== 'object' || parsed === null) return defaults
   const values = parsed as Record<string, unknown>
   if (Object.values(values).some((v) => !isAliasList(v))) return defaults
-  return Object.fromEntries(
-    Object.entries(defaults).map(([brand, fallback]) => {
-      const value = values[brand]
-      return [brand, isAliasList(value) ? value : fallback]
-    }),
-  )
+  // Stored values win; brands without a stored value keep their defaults.
+  return { ...defaults, ...(values as Aliases) }
 }
 
 /** Adds an alias typed by the user: trimmed, ignored when empty or already present (any case). */
